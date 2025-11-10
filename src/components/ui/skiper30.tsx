@@ -5,6 +5,8 @@ import Lenis from "lenis";
 import { useEffect, useRef, useState } from "react";
 
 const images = [
+  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mov",
+  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/scroll.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gardening.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/testimonial-testi.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informational.mp4",
@@ -12,11 +14,15 @@ const images = [
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/grennery.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/hero2%20(1).mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/plumbercontact.mov",
+  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/faq-minimal-roofing.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/expertelectricalform.mov",
+  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery1.mp4",
+  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery2.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informationa.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/kumon.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/section-showcase.mp4",
   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mp4",
+  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/mobilehero.mov",
 ];
 
 const Skiper30 = () => {
@@ -36,7 +42,9 @@ const Skiper30 = () => {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.5]);
 
   useEffect(() => {
-    const lenis = new Lenis();
+    const lenis = new Lenis({
+      syncTouch: true,
+    });
 
     const raf = (time: number) => {
       lenis.raf(time);
@@ -57,7 +65,7 @@ const Skiper30 = () => {
   }, []);
 
   // ✅ Dynamically determine number of columns (2 for small screens, 3 for larger)
-  const numColumns = dimension.width < 640 ? 2 : 3;
+  const numColumns = dimension.width < 1350 ? 2 : 3;
 
   const columns = Array.from({ length: numColumns }, (_, i) =>
     images.filter((_, index) => index % numColumns === i)
@@ -113,10 +121,10 @@ const Column = ({ images, y, columnIndex, numColumns }: ColumnProps) => {
               <video
                 src={src}
                 className="pointer-events-none object-cover"
-                // autoPlay
-                // muted
-                // loop
-                // playsInline
+                autoPlay
+                muted
+                loop
+                playsInline
               />
             ) : (
               <img

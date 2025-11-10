@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
-import ViewportConditional from "@/components/gridConditional";
+import { Skiper30 } from "@/components/ui/skiper30";
 ---
 
 <Layout>
@@ -33,13 +33,10 @@ import ViewportConditional from "@/components/gridConditional";
       </svg>
     </div>
   </div>
-
-  <!-- Conditional Rendering for Skiper30 -->
   <div>
-    <ViewportConditional client:load />
+    <Skiper30 client:load />
   </div>
-
-  <div class="p-10">
+  <div class="">
     <p>
       Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab recusandae
       quae doloremque voluptate sapiente quis rem possimus facilis nulla debitis
