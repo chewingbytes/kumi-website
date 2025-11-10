@@ -5,25 +5,45 @@ import Lenis from "lenis";
 import { useEffect, useRef, useState } from "react";
 
 const images = [
-  // "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mov",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/scroll.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gardening.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/testimonial-testi.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informational.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/roofinghero.mov",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/grennery.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/hero2%20(1).mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/plumbercontact.mov",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/faq-minimal-roofing.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/expertelectricalform.mov",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery1.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery2.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informationa.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/kumon.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/section-showcase.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mp4",
-  "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/mobilehero.mov",
+  "https://somethingiswrongwithbryan.b-cdn.net/scroll.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/gardening.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/testimonial-testi.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/gallery1.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/roofinghero.mov",
+  "https://somethingiswrongwithbryan.b-cdn.net/grennery.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/hero2%20(1).mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/plumbercontact.mov",
+  "https://somethingiswrongwithbryan.b-cdn.net/faq-minimal-roofing.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/expertelectricalform.mov",
+  "https://somethingiswrongwithbryan.b-cdn.net/gallery2.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/informational.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/informationa.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/kumon.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/section-showcase.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/blog.mp4",
+  "https://somethingiswrongwithbryan.b-cdn.net/mobilehero.mov",
 ];
+
+// const images = [
+//   // "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mov",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/scroll.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gardening.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/testimonial-testi.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery1.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/roofinghero.mov",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/grennery.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/hero2%20(1).mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/plumbercontact.mov",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/faq-minimal-roofing.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/expertelectricalform.mov",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery2.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informational.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informationa.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/kumon.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/section-showcase.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mp4",
+//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/mobilehero.mov",
+// ];
 
 const Skiper30 = () => {
   const gallery = useRef<HTMLDivElement>(null);
@@ -110,7 +130,10 @@ const Column = ({ images, y, columnIndex, numColumns }: ColumnProps) => {
     >
       {images.map((src, i) => {
         const isVideo =
-          src.endsWith(".mp4") || src.endsWith(".webm") || src.endsWith(".mov");
+          src.startsWith("https:") ||
+          src.endsWith(".mp4") ||
+          src.endsWith(".webm") ||
+          src.endsWith(".mov");
 
         return (
           <div
