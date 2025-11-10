@@ -103,7 +103,7 @@ export default function GalleryShowcaseRoofing() {
             playsInline
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/90 to-transparent">
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/40 to-transparent">
             <div className="absolute left-0 top-0 bottom-0 flex items-center p-8 md:p-12 max-w-2xl">
               <div>
                 <div className="flex items-center gap-2 mb-3">

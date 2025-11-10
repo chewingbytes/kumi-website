@@ -4,7 +4,7 @@ import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
 import Lenis from "lenis";
 import { useEffect, useRef, useState } from "react";
 
-const images = [
+const videos = [
   "https://somethingiswrongwithbryan.b-cdn.net/scroll.mp4",
   "https://somethingiswrongwithbryan.b-cdn.net/gardening.mp4",
   "https://somethingiswrongwithbryan.b-cdn.net/testimonial-testi.mp4",
@@ -24,26 +24,25 @@ const images = [
   "https://somethingiswrongwithbryan.b-cdn.net/mobilehero.mov",
 ];
 
-// const images = [
-//   // "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mov",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/scroll.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gardening.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/testimonial-testi.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery1.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/roofinghero.mov",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/grennery.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/hero2%20(1).mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/plumbercontact.mov",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/faq-minimal-roofing.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/expertelectricalform.mov",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/gallery2.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informational.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/informationa.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/kumon.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/section-showcase.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/blog.mp4",
-//   "https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/mobilehero.mov",
-// ];
+const images = [
+  "https://somethingiswrongwithbryan.b-cdn.net/scroll.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/gardening.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/testimonial-testi.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/gallery1.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/roofinghero.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/grennery.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/hero2%20(1).png",
+  "https://somethingiswrongwithbryan.b-cdn.net/plumbercontact.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/faq-minimal-roofing.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/expertelectricalform.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/gallery2.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/informationalsomething.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/informationa.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/kumon.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/section-showcase.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/blog.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/mobilehero.png",
+];
 
 const Skiper30 = () => {
   const gallery = useRef<HTMLDivElement>(null);
@@ -54,7 +53,7 @@ const Skiper30 = () => {
     offset: ["start end", "end start"],
   });
 
-  const { height } = dimension;
+  const { height, width } = dimension;
 
   // Parallax motion
   const y1 = useTransform(scrollYProgress, [0, 1], [0, height * 2]);
@@ -62,9 +61,7 @@ const Skiper30 = () => {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.5]);
 
   useEffect(() => {
-    const lenis = new Lenis({
-      syncTouch: true,
-    });
+    const lenis = new Lenis({ syncTouch: true });
 
     const raf = (time: number) => {
       lenis.raf(time);
@@ -84,26 +81,28 @@ const Skiper30 = () => {
     };
   }, []);
 
-  // ✅ Dynamically determine number of columns (2 for small screens, 3 for larger)
-  const numColumns = dimension.width < 1350 ? 2 : 3;
+  const mediaArray = width < 1350 ? images : videos;
+
+  const numColumns = width < 1350 ? 2 : 3;
 
   const columns = Array.from({ length: numColumns }, (_, i) =>
-    images.filter((_, index) => index % numColumns === i)
+    mediaArray.filter((_, index) => index % numColumns === i)
   );
 
   return (
     <main className="w-full">
       <div
         ref={gallery}
-        className="relative box-border flex h-[175vh] gap-x-[2vw] overflow-hidden bg-[#F2F3F4] p-[3vw] sm:p-[2vw]"
+        className="relative flex h-[175vh] gap-x-[2vw] overflow-hidden bg-[#F2F3F4] p-[3vw] sm:p-[2vw]"
       >
-        {columns.map((colImages, i) => (
+        {columns.map((colMedia, i) => (
           <Column
             key={i}
-            images={colImages}
+            media={colMedia}
             y={i === 0 ? y1 : i === 1 ? y2 : y3}
             columnIndex={i}
             numColumns={numColumns}
+            isVideo={width >= 1350}
           />
         ))}
       </div>
@@ -112,13 +111,20 @@ const Skiper30 = () => {
 };
 
 type ColumnProps = {
-  images: string[];
+  media: string[];
   y: MotionValue<number>;
   columnIndex: number;
   numColumns: number;
+  isVideo: boolean;
 };
 
-const Column = ({ images, y, columnIndex, numColumns }: ColumnProps) => {
+const Column = ({
+  media,
+  y,
+  columnIndex,
+  numColumns,
+  isVideo,
+}: ColumnProps) => {
   const topOffsets = ["-40%", "-70%", "-30%"];
 
   return (
@@ -128,37 +134,29 @@ const Column = ({ images, y, columnIndex, numColumns }: ColumnProps) => {
       }`}
       style={{ y, top: topOffsets[columnIndex] || "-50%" }}
     >
-      {images.map((src, i) => {
-        const isVideo =
-          src.startsWith("https:") ||
-          src.endsWith(".mp4") ||
-          src.endsWith(".webm") ||
-          src.endsWith(".mov");
-
-        return (
-          <div
-            key={i}
-            className="relative w-full overflow-hidden mb-[2vw] rounded-lg sm:rounded-4xl shadow-lg hover:shadow-2xl transition-shadow duration-300 min-h-fit"
-          >
-            {isVideo ? (
-              <video
-                src={src}
-                className="pointer-events-none object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-              />
-            ) : (
-              <img
-                src={src}
-                alt="media"
-                className="pointer-events-none object-cover"
-              />
-            )}
-          </div>
-        );
-      })}
+      {media.map((src, i) => (
+        <div
+          key={i}
+          className="relative w-full overflow-hidden mb-[2vw] rounded-xl sm:rounded-4xl shadow-lg hover:shadow-2xl transition-all duration-300 min-h-fit"
+        >
+          {isVideo ? (
+            <video
+              src={src}
+              className="pointer-events-none object-cover w-full"
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+          ) : (
+            <img
+              src={src}
+              alt="media"
+              className="pointer-events-none object-cover w-full"
+            />
+          )}
+        </div>
+      ))}
     </motion.div>
   );
 };
