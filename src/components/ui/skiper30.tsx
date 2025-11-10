@@ -115,7 +115,7 @@ const Column = ({ images, y, columnIndex, numColumns }: ColumnProps) => {
         return (
           <div
             key={i}
-            className="relative w-full overflow-hidden mb-[2vw] rounded-lg sm:rounded-4xl shadow-lg hover:shadow-2xl transition-shadow duration-300 min-h-max"
+            className="relative w-full overflow-hidden mb-[2vw] rounded-lg sm:rounded-4xl shadow-lg hover:shadow-2xl transition-shadow duration-300 min-h-fit"
           >
             {isVideo ? (
               <video
