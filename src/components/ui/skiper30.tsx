@@ -39,9 +39,8 @@ const images = [
   "https://somethingiswrongwithbryan.b-cdn.net/informationalsomething.png",
   "https://somethingiswrongwithbryan.b-cdn.net/informationa.png",
   "https://somethingiswrongwithbryan.b-cdn.net/kumon.png",
-  "https://somethingiswrongwithbryan.b-cdn.net/section-showcase.png",
+  "https://somethingiswrongwithbryan.b-cdn.net/informationa.png",
   "https://somethingiswrongwithbryan.b-cdn.net/blog.png",
-  "https://somethingiswrongwithbryan.b-cdn.net/mobilehero.png",
 ];
 
 const Skiper30 = () => {
@@ -149,11 +148,13 @@ const Column = ({
               playsInline
             />
           ) : (
-            <img
-              src={src}
-              alt="media"
-              className="pointer-events-none object-cover w-full"
-            />
+            <>
+              <img
+                src={src}
+                alt="media"
+                className="pointer-events-none object-cover w-full"
+              />
+            </>
           )}
         </div>
       ))}
