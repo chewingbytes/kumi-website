@@ -1,7 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
+import { Skiper49 } from "@/components/ui/skiper-ui/skiper49";
 import { Skiper30 } from "@/components/ui/skiper30";
+import { VideoGrid } from "@/components/VideoGrid";
+
+const videos = [
+  {
+    id: 1,
+    src: "https://somethingiswrongwithbryan.b-cdn.net/scroll.mp4",
+    title: "Explore the Depths",
+    desc: "Dive into motion and energy through visual storytelling.",
+  },
+  {
+    id: 2,
+    src: "https://somethingiswrongwithbryan.b-cdn.net/scroll.mp4",
+    title: "Feel the Pulse",
+    desc: "A cinematic experience that flows with sound and light.",
+  },
+  {
+    id: 3,
+    src: "https://somethingiswrongwithbryan.b-cdn.net/scroll.mp4",
+    title: "Moments in Motion",
+    desc: "Every frame tells a different story.",
+  },
+];
 ---
 
 <Layout>
@@ -36,14 +59,9 @@ import { Skiper30 } from "@/components/ui/skiper30";
   <div>
     <Skiper30 client:load />
   </div>
-  <div class="">
-    <p>
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab recusandae
-      quae doloremque voluptate sapiente quis rem possimus facilis nulla debitis
-      quia eligendi exercitationem, necessitatibus dolor quo accusamus, sunt
-      quasi eaque.
-    </p>
-  </div>
+  <section class="bg-[#030303] text-white">
+    <VideoGrid client:load videos={videos} />
+  </section>
 </Layout>
 
 <style>

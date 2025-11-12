@@ -39,7 +39,6 @@ const images = [
   "https://somethingiswrongwithbryan.b-cdn.net/informationalsomething.png",
   "https://somethingiswrongwithbryan.b-cdn.net/informationa.png",
   "https://somethingiswrongwithbryan.b-cdn.net/kumon.png",
-  "https://somethingiswrongwithbryan.b-cdn.net/informationa.png",
   "https://somethingiswrongwithbryan.b-cdn.net/blog.png",
 ];
 
@@ -60,7 +59,7 @@ const Skiper30 = () => {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.5]);
 
   useEffect(() => {
-    const lenis = new Lenis({ syncTouch: true });
+    const lenis = new Lenis();
 
     const raf = (time: number) => {
       lenis.raf(time);
@@ -142,10 +141,10 @@ const Column = ({
             <video
               src={src}
               className="pointer-events-none object-cover w-full"
-              autoPlay
-              muted
-              loop
-              playsInline
+              // autoPlay
+              // muted
+              // loop
+              // playsInline
             />
           ) : (
             <>
