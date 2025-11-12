@@ -59,7 +59,7 @@ const Skiper30 = () => {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.5]);
 
   useEffect(() => {
-    const lenis = new Lenis();
+    const lenis = new Lenis({ syncTouch: true });
 
     const raf = (time: number) => {
       lenis.raf(time);
