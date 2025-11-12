@@ -93,7 +93,7 @@ const ImageComponent = ({ card }: { card: VideoCard }) => {
         layout="position"
         className="absolute bottom-0 p-4 sm:p-6 lg:p-8 z-10 w-full"
       >
-        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400 text-balance">
+        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 text-balance">
           {card.title}
         </h3>
         <p className="text-gray-300 text-sm sm:text-base leading-relaxed line-clamp-2 sm:line-clamp-3">{card.desc}</p>
