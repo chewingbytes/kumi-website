@@ -91,7 +91,7 @@ const Skiper30 = () => {
     <main className="w-full">
       <div
         ref={gallery}
-        className="relative flex h-[175vh] gap-x-[2vw] overflow-hidden bg-[#F2F3F4] p-[3vw] sm:p-[2vw]"
+        className="relative flex h-[175vh] gap-x-[2vw] backdrop-blur-sm overflow-hidden bg-[#F88379]/80 p-[3vw] sm:p-[2vw]"
       >
         {columns.map((colMedia, i) => (
           <Column
@@ -135,7 +135,7 @@ const Column = ({
       {media.map((src, i) => (
         <div
           key={i}
-          className="relative w-full overflow-hidden mb-[2vw] rounded-xl sm:rounded-4xl shadow-lg hover:shadow-2xl transition-all duration-300 min-h-fit"
+          className="relative w-full overflow-hidden mb-[2vw] rounded-xl sm:rounded-4xl shadow-2xl transition-all duration-300 min-h-fit"
         >
           {isVideo ? (
             <video
