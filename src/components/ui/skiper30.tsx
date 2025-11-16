@@ -141,10 +141,10 @@ const Column = ({
             <video
               src={src}
               className="pointer-events-none object-cover w-full"
-              // autoPlay
-              // muted
-              // loop
-              // playsInline
+              autoPlay
+              muted
+              loop
+              playsInline
             />
           ) : (
             <>

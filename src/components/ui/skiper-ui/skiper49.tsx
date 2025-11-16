@@ -19,12 +19,20 @@ import { cn } from "@/lib/utils";
 
 export function Skiper49({
   videos,
+  isMobile,
 }: {
-  videos: { src: string; title: string; desc: string }[];
+  videos: { src: string }[];
+  isMobile: boolean;
 }) {
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-black">
-      <Carousel_003 videos={videos} showPagination loop autoplay />
+    <div className="flex h-full w-full items-center justify-center overflow-hidden mt-10">
+      <Carousel_003
+        videos={videos}
+        isMobile={isMobile}
+        showPagination
+        loop
+        autoplay
+      />
     </div>
   );
 }
@@ -37,41 +45,61 @@ function Carousel_003({
   loop = true,
   autoplay = false,
   spaceBetween = 50,
+  isMobile,
 }: {
-  videos: { src: string; title: string; desc: string }[];
+  videos: { src: string }[];
   className?: string;
   showPagination?: boolean;
   showNavigation?: boolean;
   loop?: boolean;
   autoplay?: boolean;
   spaceBetween?: number;
+  isMobile?: boolean;
 }) {
   const css = `
-  .Carousal_003 {
-    width: 100%;
-    height: 500px;
-    padding-bottom: 80px !important;
-  }
-
+  /* Default (desktop) */
   .Carousal_003 .swiper-slide {
-    width: 400px;
-    height: 500px;
+    width: 600px;
+    aspect-ratio: 16 / 9;
     border-radius: 24px;
     overflow: hidden;
     position: relative;
   }
 
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .Carousal_003 .swiper-slide {
+      width: 500px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .Carousal_003 .swiper-slide {
+      width: 75vw !important;    /* shrink to 75% of screen */
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* Small phones */
+  @media (max-width: 480px) {
+    .Carousal_003 .swiper-slide {
+      width: 85vw !important;    /* even smaller screens get 85% width */
+    }
+  }
+
+  /* Pagination bullets always visible */
   .swiper-pagination-bullet {
     background-color: #fff !important;
   }
-  `;
+`;
 
   return (
     <motion.div
       initial={{ opacity: 0, translateY: 20 }}
       animate={{ opacity: 1, translateY: 0 }}
       transition={{ duration: 0.5 }}
-      className={cn("relative w-full max-w-6xl px-5 py-20", className)}
+      className={cn("relative w-full py-10", className)}
     >
       <style>{css}</style>
       <motion.div
@@ -81,7 +109,7 @@ function Carousel_003({
         className="w-full"
       >
         <Swiper
-          spaceBetween={spaceBetween}
+          spaceBetween={0}
           autoplay={
             autoplay
               ? {
@@ -115,38 +143,24 @@ function Carousel_003({
         >
           {videos.map((video, index) => (
             <SwiperSlide key={index}>
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                transition={{ type: "spring", stiffness: 150 }}
-                className="relative w-full h-full rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)]"
-              >
-                <video
-                  src={video.src}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
-                <div className="absolute bottom-0 p-6 text-white z-10">
-                  <motion.h3
-                    initial={{ y: 30, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="text-2xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400"
-                  >
-                    {video.title}
-                  </motion.h3>
-                  <motion.p
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    className="text-sm text-gray-200"
-                  >
-                    {video.desc}
-                  </motion.p>
-                </div>
+              <motion.div className="relative w-full h-full rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)]">
+                {isMobile ? (
+                  <img
+                    src={video.src}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <video
+                    src={video.src}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
+                )}
 
                 {/* Subtle floating gradient overlay for depth */}
                 <motion.div
