@@ -59,7 +59,7 @@ const Skiper30 = () => {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.5]);
 
   useEffect(() => {
-    const lenis = new Lenis({ syncTouch: true });
+    const lenis = new Lenis();
 
     const raf = (time: number) => {
       lenis.raf(time);
@@ -91,7 +91,7 @@ const Skiper30 = () => {
     <main className="w-full">
       <div
         ref={gallery}
-        className="relative flex h-[175vh] gap-x-[2vw] backdrop-blur-sm overflow-hidden bg-[#F88379]/80 p-[3vw] sm:p-[2vw]"
+        className="relative flex h-[175vh] gap-x-[2vw] backdrop-blur-sm overflow-hidden bg-linear-to-br from-[#FFBAAD] via-[#FDDCD9] to-[#FEEDEC]  p-[3vw] sm:p-[2vw]"
       >
         {columns.map((colMedia, i) => (
           <Column
