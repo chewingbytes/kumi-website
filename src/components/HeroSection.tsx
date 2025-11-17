@@ -1,8 +1,10 @@
 "use client";
 
+import { toast } from "sonner";
 import React, { useState, useEffect } from "react";
 import { Skiper49 } from "./ui/skiper-ui/skiper49";
 import Lenis from "lenis";
+import { Toaster } from "sonner";
 
 const images = [
   "https://somethingiswrongwithbryan.b-cdn.net/gardening.png",
@@ -64,30 +66,80 @@ const HeroCarousel = () => {
   return (
     <section className="relative w-full min-h-dvh flex flex-col items-center justify-center text-white py-12">
       <div className="relative z-10 text-center max-w-4xl mb-8 px-12">
-        <h1 className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize">
+        <h1
+          className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize"
+          data-aos="zoom-in-sm"
+        >
           Build faster with <br />
           <span className="text-[#F88379] text-5xl sm:text-6xl md:text-7xl italic font-extrabold">
             Website Sections
           </span>
         </h1>
-        <p className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4">
-          A massive library of plug-and-play sections you can choose from, reorder, and
-          restyle in seconds. New designs arrive every week, so your site always
-          has something fresh.
+        <p
+          className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4"
+          data-aos="fade-up-sm"
+          data-aos-delay="200"
+        >
+          A massive list of plug-and-play sections you can choose from,
+          reorder, and restyle in seconds. New designs arrive every week, so
+          your site always has something fresh.
         </p>
       </div>
       <div className="relative z-10 w-full max-w-xl px-5">
-        <h2 className="text-left text-xs font-medium text-stone-400 mb-2">
+        <h2
+          className="text-left text-xs font-medium text-stone-400 mb-2"
+          data-aos="fade-right-sm"
+          data-aos-delay="250"
+        >
           Be the first to try our builder when it launches.
         </h2>
 
-        <form className="flex flex-col sm:flex-row gap-4">
+        <form
+          className="flex flex-col sm:flex-row gap-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const emailInput = form.querySelector(
+              'input[type="email"]'
+            ) as HTMLInputElement;
+            const email = emailInput.value.trim();
+
+            if (!email) {
+              alert("Please enter a valid email.");
+              return;
+            }
+
+            try {
+              const res = await fetch("/api/waiting-list", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+              });
+
+              const data = await res.json();
+
+              if (res.ok) {
+                toast("Thanks! You’re now on the waiting list.");
+                emailInput.value = "";
+              } else {
+                alert(data.error || "Something went wrong.");
+              }
+            } catch (err) {
+              console.error(err);
+              alert("Server error. Please try again later.");
+            }
+          }}
+        >
           <input
             type="email"
             placeholder="Enter your email"
             className="px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
+            data-aos="fade-right-sm"
+            data-aos-delay="300"
           />
           <button
+            data-aos="fade-left-sm"
+            data-aos-delay="300"
             type="submit"
             className="px-6 py-3 rounded-xl bg-[#F88379] hover:bg-[#e9746b] transition font-semibold"
           >
@@ -97,6 +149,7 @@ const HeroCarousel = () => {
       </div>
 
       <Skiper49 videos={media} isMobile={isMobile} />
+      <Toaster />
     </section>
   );
 };
