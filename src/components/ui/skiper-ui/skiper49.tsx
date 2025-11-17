@@ -59,9 +59,9 @@ function Carousel_003({
   const css = `
   /* Default (desktop) */
   .Carousal_003 .swiper-slide {
-    width: 600px;
+    width: 800px;
     aspect-ratio: 16 / 9;
-    border-radius: 24px;
+    border-radius: 10px;
     overflow: hidden;
     position: relative;
   }
@@ -69,14 +69,14 @@ function Carousel_003({
   /* Tablet */
   @media (max-width: 1024px) {
     .Carousal_003 .swiper-slide {
-      width: 500px;
+      width: 700px;
     }
   }
 
   /* Mobile */
   @media (max-width: 768px) {
     .Carousal_003 .swiper-slide {
-      width: 75vw !important;    /* shrink to 75% of screen */
+      width: 90vw !important;    /* shrink to 75% of screen */
       aspect-ratio: 16 / 9;
     }
   }
@@ -84,7 +84,7 @@ function Carousel_003({
   /* Small phones */
   @media (max-width: 480px) {
     .Carousal_003 .swiper-slide {
-      width: 85vw !important;    /* even smaller screens get 85% width */
+      width: 90vw !important;    /* even smaller screens get 85% width */
     }
   }
 

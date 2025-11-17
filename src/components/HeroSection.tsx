@@ -49,7 +49,7 @@ const HeroCarousel = () => {
       lenis.raf(time);
       requestAnimationFrame(raf);
     };
-      requestAnimationFrame(raf); // <-- YOU FORGOT THIS
+    requestAnimationFrame(raf); // <-- YOU FORGOT THIS
 
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
@@ -64,13 +64,16 @@ const HeroCarousel = () => {
   return (
     <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-white py-12">
       <div className="relative z-10 text-center max-w-4xl mb-8 px-12">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
-          Build faster with <br /><span className="text-[#F88379] text-5xl sm:text-6xl md:text-7xl">Website Sections</span>
+        <h1 className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize">
+          Build faster with <br />
+          <span className="text-[#F88379] text-5xl sm:text-6xl md:text-7xl italic font-extrabold">
+            Website Sections
+          </span>
         </h1>
-        <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-4">
-          Explore a library of professionally designed hero sections, pricing
-          pages, forms, info blocks, and more. Pick, customize, and launch
-          instantly.
+        <p className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4">
+          A massive library of plug-and-play sections you can choose from, reorder, and
+          restyle in seconds. New designs arrive every week, so your site always
+          has something fresh.
         </p>
       </div>
       <div className="relative z-10 w-full max-w-xl px-5">
