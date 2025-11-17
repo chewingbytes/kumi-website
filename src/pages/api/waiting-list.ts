@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-const EXPRESS_SERVER_URL = "http://localhost:8080/api/website/waiting-list-entry";
+const EXPRESS_SERVER_URL = "https://api.websitesagain.com/api/website/waiting-list-entry";
 
 export const POST: APIRoute = async ({ request }) => {
   try {
