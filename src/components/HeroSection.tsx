@@ -62,7 +62,7 @@ const HeroCarousel = () => {
   }));
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-white py-12">
+    <section className="relative w-full min-h-dvh flex flex-col items-center justify-center text-white py-12">
       <div className="relative z-10 text-center max-w-4xl mb-8 px-12">
         <h1 className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize">
           Build faster with <br />
