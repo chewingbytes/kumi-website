@@ -4,8 +4,8 @@ import { Toaster } from "sonner";
 export function FooterWaitlist() {
   return (
     <div
-      className="w-full z-20 bg-white/10 backdrop-blur-md border-t border-white/20 py-8 px-6
-         relative mt-6 md:absolute md:bottom-0 md:left-0 md:mt-0"
+      className="w-full bg-white/10 backdrop-blur-md border-t border-white/20 py-8 px-6
+         relative"
     >
       <Toaster />
       <div className="max-w-xl mx-auto text-center">

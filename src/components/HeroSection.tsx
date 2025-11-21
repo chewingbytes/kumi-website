@@ -80,9 +80,8 @@ const HeroCarousel = () => {
           data-aos="fade-up-sm"
           data-aos-delay="200"
         >
-          A massive list of plug-and-play sections you can choose from,
-          reorder, and restyle in seconds. New designs arrive every week, so
-          your site always has something fresh.
+          A massive list of plug-and-play, mobile-ready sections you can choose from,
+          reorder, and restyle in seconds. New designs arrive every week.
         </p>
       </div>
       <div className="relative z-10 w-full max-w-xl px-5">
