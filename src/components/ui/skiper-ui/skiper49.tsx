@@ -59,7 +59,7 @@ function Carousel_003({
   const css = `
   /* Default (desktop) */
   .Carousal_003 .swiper-slide {
-    width: 800px;
+    width: 650px;
     aspect-ratio: 16 / 9;
     border-radius: 10px;
     overflow: hidden;
@@ -120,7 +120,7 @@ function Carousel_003({
           }
           effect="coverflow"
           grabCursor={true}
-          slidesPerView="auto"
+          slidesPerView={"auto"}
           centeredSlides={true}
           loop={loop}
           coverflowEffect={{
