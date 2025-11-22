@@ -65,28 +65,6 @@ const HeroCarousel = () => {
     setTimeout(() => setMedia(items), 0); // load after paint
   }, [isMobile]);
 
-  useEffect(() => {
-    // Expose Turnstile callbacks globally
-  (window as any).onSuccess = function (token: string) {
-    console.log("Turnstile success:", token);
-    const btn = document.getElementById("submit-btn") as HTMLButtonElement;
-    if (btn) btn.disabled = false;
-  };
-
-  (window as any).onError = function (errorCode: string) {
-    console.error("Turnstile error:", errorCode);
-    const btn = document.getElementById("submit-btn") as HTMLButtonElement;
-    if (btn) btn.disabled = true;
-  };
-
-  (window as any).onExpired = function () {
-    console.warn("Turnstile token expired");
-    const btn = document.getElementById("submit-btn") as HTMLButtonElement;
-    if (btn) btn.disabled = true;
-  };
-}, []);
-
-
   return (
     <section className="relative w-full min-h-svh flex flex-col items-center justify-center text-white py-12">
       <div className="relative z-10 text-center max-w-4xl mb-4 sm:mb-8 px-12">
@@ -133,7 +111,7 @@ const HeroCarousel = () => {
             const email = emailInput.value.trim();
 
             if (!email) {
-              alert("Please enter a valid email.");
+              toast("Please enter a valid email.");
               return;
             }
 
@@ -150,11 +128,11 @@ const HeroCarousel = () => {
                 toast("Thanks! You’re now on the waiting list.");
                 emailInput.value = "";
               } else {
-                alert(data.error || "Something went wrong.");
+                toast(data.error || "Something went wrong.");
               }
             } catch (err) {
               console.error(err);
-              alert("Server error. Please try again later.");
+              toast("Server error. Please try again later.");
             }
           }}
         >
@@ -169,7 +147,6 @@ const HeroCarousel = () => {
             data-aos="fade-left-sm"
             data-aos-delay="300"
             type="submit"
-            disabled
             className="px-6 py-3 rounded-xl bg-[#F88379] hover:bg-[#e9746b] transition font-semibold"
           >
             Join

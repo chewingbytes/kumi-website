@@ -35,7 +35,7 @@ export function FooterWaitlist() {
             const email = emailInput.value.trim();
 
             if (!email) {
-              alert("Please enter a valid email.");
+              toast("Please enter a valid email.");
               return;
             }
 
@@ -52,11 +52,11 @@ export function FooterWaitlist() {
                 toast("Thanks! You’re now on the waiting list.");
                 emailInput.value = "";
               } else {
-                alert(data.error || "Something went wrong.");
+                toast(data.error || "Something went wrong.");
               }
             } catch (err) {
               console.error(err);
-              alert("Server error. Please try again later.");
+              toast("Server error. Please try again later.");
             }
           }}
         >
