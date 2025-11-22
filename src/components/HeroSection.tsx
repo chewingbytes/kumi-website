@@ -43,6 +43,7 @@ const videos = [
 
 const HeroCarousel = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const [media, setMedia] = useState([]);
 
   useEffect(() => {
     const lenis = new Lenis({ syncTouch: true });
@@ -59,9 +60,10 @@ const HeroCarousel = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const media = (isMobile ? images : videos).map((src) => ({
-    src,
-  }));
+  useEffect(() => {
+    const items = (isMobile ? images : videos).map((src) => ({ src }));
+    setTimeout(() => setMedia(items), 0); // load after paint
+  }, [isMobile]);
 
   return (
     <section className="relative w-full min-h-dvh flex flex-col items-center justify-center text-white py-12">
@@ -80,8 +82,8 @@ const HeroCarousel = () => {
           data-aos="fade-up-sm"
           data-aos-delay="200"
         >
-          A massive list of plug-and-play, mobile-ready sections you can choose from,
-          reorder, and restyle in seconds. New designs arrive every week.
+          A massive list of plug-and-play, mobile-ready sections you can choose
+          from, reorder, and restyle in seconds. New designs arrive every week.
         </p>
       </div>
       <div className="relative z-10 w-full max-w-xl px-5">

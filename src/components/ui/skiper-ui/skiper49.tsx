@@ -17,7 +17,7 @@ import "swiper/css";
 
 import { cn } from "@/lib/utils";
 
-export function Skiper49({
+export const Skiper49 = React.memo(function Skiper49({
   videos,
   isMobile,
 }: {
@@ -35,7 +35,7 @@ export function Skiper49({
       />
     </div>
   );
-}
+});
 
 function Carousel_003({
   videos,
@@ -155,6 +155,7 @@ function Carousel_003({
                   <video
                     src={video.src}
                     className="absolute inset-0 h-full w-full object-cover"
+                    preload="none"
                     autoPlay
                     loop
                     muted
