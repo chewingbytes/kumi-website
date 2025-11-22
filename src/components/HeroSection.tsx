@@ -79,7 +79,7 @@ const HeroCarousel = () => {
           </span>
         </h1>
         <p
-          className="text-sm sm:text-lg md:text-xl text-gray-400 mb-4"
+          className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4"
           data-aos="fade-up-sm"
           data-aos-delay="200"
         >
@@ -94,7 +94,7 @@ const HeroCarousel = () => {
           data-aos="fade-right-sm"
           data-aos-delay="250"
         >
-          Be the first to try our builder when it launches.
+          Get a <span className="font-extrabold text-stone-100 capitalize">one month free trial</span> when you signup for the waiting list!
         </h2>
 
         <form
@@ -136,7 +136,7 @@ const HeroCarousel = () => {
           <input
             type="email"
             placeholder="Enter your email"
-            className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
+            className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 backdrop-blur-sm placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
             data-aos="fade-right-sm"
             data-aos-delay="300"
           />
