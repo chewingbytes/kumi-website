@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 export function FooterWaitlist() {
   return (
     <div
-      className="w-full bg-white/10 backdrop-blur-md border-t border-white/20 py-8 px-6
+      className="w-full bg-white/5 backdrop-blur-md border-t border-white/20 py-15 px-6
          relative"
     >
       <Toaster />
@@ -63,7 +63,7 @@ export function FooterWaitlist() {
           <input
             type="email"
             placeholder="Enter your email"
-            className="px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] transition-all duration-200 flex-1"
+            className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] transition-all duration-200 flex-1"
             required
             data-aos="fade-right-sm"
             data-aos-delay="200"

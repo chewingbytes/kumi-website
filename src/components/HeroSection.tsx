@@ -66,8 +66,9 @@ const HeroCarousel = () => {
   }, [isMobile]);
 
   return (
-    <section className="relative w-full min-h-dvh flex flex-col items-center justify-center text-white py-12">
-      <div className="relative z-10 text-center max-w-4xl mb-8 px-12">
+    <section className="relative w-full min-h-svh flex flex-col items-center justify-center text-white py-12">
+
+      <div className="relative z-10 text-center max-w-4xl mb-4 sm:mb-8 px-12">
         <h1
           className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize"
           data-aos="zoom-in-sm"
@@ -78,12 +79,13 @@ const HeroCarousel = () => {
           </span>
         </h1>
         <p
-          className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4"
+          className="text-sm sm:text-lg md:text-xl text-gray-400 mb-4"
           data-aos="fade-up-sm"
           data-aos-delay="200"
         >
           A massive list of plug-and-play, mobile-ready sections you can choose
-          from, reorder, and restyle in seconds. New designs arrive every week.
+          from, reorder, and restyle in seconds for your multi-paged
+          informational business website. New designs arrive every week.
         </p>
       </div>
       <div className="relative z-10 w-full max-w-xl px-5">
@@ -134,7 +136,7 @@ const HeroCarousel = () => {
           <input
             type="email"
             placeholder="Enter your email"
-            className="px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
+            className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
             data-aos="fade-right-sm"
             data-aos-delay="300"
           />
@@ -148,7 +150,6 @@ const HeroCarousel = () => {
           </button>
         </form>
       </div>
-
       <Skiper49 videos={media} isMobile={isMobile} />
       <Toaster />
     </section>

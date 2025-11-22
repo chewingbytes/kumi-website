@@ -4,8 +4,6 @@ import Layout from "@/layouts/Layout.astro";
 import { FooterWaitlist } from "@/components/FooterWaitlist";
 import { WeeklyCountUp } from "@/components/WeeklyCountUp";
 
-const src = "https://somethingiswrongwithbryan.b-cdn.net/change-content.mp4";
-
 export const videos = [
   {
     id: 1,
@@ -27,201 +25,236 @@ export const videos = [
 
 <Layout>
   <!-- Hero Section -->
-  <HeroCarousel client:load />
-
-  <section
-    class="relative overflow-hidden bg-white/10 backdrop-blur-sm border border-white/20 text-white"
-  >
-    <div class="absolute inset-0 pointer-events-none overflow-hidden">
-      <div
-        class="absolute w-72 h-72 bg-[#F88379] rounded-full mix-blend-screen opacity-20 blur-3xl animate-blob"
-        style="top:10%; left:5%;"
-      >
-      </div>
-      <div
-        class="absolute w-60 h-60 bg-[#F88379] rounded-full mix-blend-screen opacity-15 blur-2xl animate-blob animation-delay-2000"
-        style="top:50%; left:70%;"
-      >
-      </div>
-      <div
-        class="absolute w-80 h-80 bg-[#F88379] rounded-full mix-blend-screen opacity-10 blur-3xl animate-blob animation-delay-4000"
-        style="top:70%; left:20%;"
-      >
-      </div>
-    </div>
-
-    <div class="relative text-center py-24 px-6">
-      <div
-        class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full
-         bg-white/5 border border-white/20 backdrop-blur-md
-         text-sm font-medium text-[#F88379] tracking-wide"
-      >
-        <span class="w-2 h-2 bg-[#F88379] rounded-full animate-pulse"></span>
-        New sections out every week
-      </div>
-
-      <h2 class="text-4xl md:text-5xl font-bold">
-        Build your site with a growing library of sections.
-      </h2>
-
-      <p class="text-gray-300 max-w-2xl mx-auto text-lg mb-6 mt-4">
-        Practical mobile-friendly design sections, forms, layouts, and tools are
-        added every single week. Update your business site anytime you wish.
-      </p>
-
-      <div class="flex items-center justify-center gap-2 text-gray-400 text-sm">
-        <WeeklyCountUp client:load number={40} duration={1200} />
-      </div>
-    </div>
-  </section>
-
-  <!-- Wrapped Background Section -->
   <section class="relative w-full text-white overflow-hidden">
-    <!-- BG SVG Layer -->
+    <!-- Background SVG with its own opacity -->
     <div
-      class="absolute inset-0 -z-10 opacity-25 pointer-events-none"
+      class="absolute inset-0 opacity-20 pointer-events-none"
       style={{
-        backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.dev/svgjs' width='1440' height='2000' preserveAspectRatio='none' viewBox='0 0 1440 2000'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1033%26quot%3b)' fill='none'%3e%3cpath d='M270.63 2128.34C583.54 1834.32 547.19 550.68 902.92 531.48 1258.66 512.28 1278.07 1352.79 1535.22 1471.48' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M252.5 2201.93C469.96 2043.57 429.72 1273.56 722.94 1234.17 1016.16 1194.78 958.16 1484.17 1193.38 1484.17 1428.6 1484.17 1530.85 1241.77 1663.82 1234.17' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M272.28 2384.67C560.43 2173.54 544.49 1117.31 894.56 1098.43 1244.64 1079.55 1300.2 1684.92 1516.85 1738.43' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M531.35 2119.62C810.67 1766.81 686.09 496.35 1058.01 398.41 1429.92 300.47 1393.37 941.45 1584.66 998.41' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M275.45 2054.98C516.28 1807.62 410.82 853.76 751.43 758.66 1092.05 663.56 989.42 1008.66 1227.42 1008.66 1465.41 1008.66 1569.2 766.11 1703.4 758.66' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1033'%3e%3crect width='1440' height='2000' fill='white'%3e%3c/rect%3e%3c/mask%3e%3c/defs%3e%3c/svg%3e");`,
+        backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.dev/svgjs' width='1440' height='3000' preserveAspectRatio='none' viewBox='0 0 1440 3000'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1098%26quot%3b)' fill='none'%3e%3cpath d='M1576.36 2672.24C1427.98 2650.11 1342.13 2297.24 1107.9 2297.24 873.67 2297.24 1103.68 3110.63 639.43 2672.24 175.18 2233.85 445.25 562.67 170.97-78.82' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M1467.76 749.66C1334.5 721.47 1270.15 374.66 1072.53 374.66 874.92 374.66 900.17 762.03 677.31 749.66 454.44 737.29 462.89 86.35 282.08-40.5' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M1601.74 2407.95C1350.12 2268.24 1476.11 1970.23 1014.21 1417.95 552.3 865.67 892.73 75.46 720.44-333.8' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M1708.66 307.57C1472.39 363.84 1321.69 1019.56 1024.73 997.57 727.77 975.58 869.98-19.93 682.76-297.59' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3cpath d='M1679.94 2411C1422.23 2286.06 1623.43 1841.63 1054.82 1451 486.2 1060.37 734.16 219.99 429.69-48.98' stroke='rgba(248%2c 131%2c 121%2c 1)' stroke-width='2'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1098'%3e%3crect width='1440' height='3000' fill='white'%3e%3c/rect%3e%3c/mask%3e%3c/defs%3e%3c/svg%3e")`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: "top center",
       }}
     >
     </div>
 
-    <!-- FEATURES SECTION -->
-    <section class="relative w-full py-32">
-      <div class="text-center mb-14 px-6">
-        <span
-          class="px-4 py-1.5 text-xs tracking-wide uppercase rounded-full bg-white/5 border border-white/10"
-        >
-          Platform Features
-        </span>
+    <!-- HERO CONTENT ABOVE BACKGROUND -->
+    <div class="relative">
+      <HeroCarousel client:load />
+      <!-- Hero Section -->
 
-        <h2 class="mt-6 text-4xl md:text-5xl font-bold leading-tight">
-          Powerful tools built in by default.
-        </h2>
+      <!-- WRAPPER: Everything from Library section → See It In Action -->
 
-        <p class="text-gray-400 mt-4 max-w-xl mx-auto text-lg">
-          Everything you need to launch and manage your website—no plugins, no
-          headaches.
-        </p>
-      </div>
-
-      <div
-        class="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6"
+      <!-- LIBRARY SECTION -->
+      <section
+        class="relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/20 text-white"
       >
-        {
-          videos.map((item, i) => (
-            <div
-              class={`group bg-white/5 backdrop-blur-lg border border-white/10 
-            rounded-2xl p-8 flex flex-col gap-4
-            transition-all duration-300 hover:bg-white/10 hover:-translate-y-2
-            ${i === 1 ? "md:translate-y-8" : ""}`}
-            >
-              <h3 class="text-xl md:text-2xl font-semibold text-white group-hover:opacity-90">
-                {item.title}
-              </h3>
-
-              <p class="text-sm md:text-base text-gray-300 leading-relaxed">
-                {item.desc}
-              </p>
-
-              <div class="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- VIDEO SHOWCASE SECTION -->
-    <section class="relative w-full">
-
-      <h2 class="text-center text-3xl md:text-5xl font-bold mb-4 px-6">
-        See It In Action
-      </h2>
-
-      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-10 px-6">
-        Watch how fast you can edit, publish, and customize your website.
-      </p>
-
-      <div class="max-w-4xl mx-auto px-6">
-        <div class="flex items-center justify-center gap-4 mb-10">
-          <button
-            id="tab-1"
-            class="tab-btn active px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/10 hover:bg-white/20 transition-all"
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+          <div
+            class="absolute w-72 h-72 bg-[#F88379] rounded-full mix-blend-screen opacity-20 blur-3xl animate-blob"
+            style="top:10%; left:5%;"
           >
-            Editor Demo
-          </button>
-
-          <button
-            id="tab-2"
-            class="tab-btn px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 transition-all"
-          >
-            SEO & Analytics
-          </button>
-        </div>
-
-        <div class="relative mb-10">
-          <div class="absolute inset-0 blur-3xl bg-[#F88379]/20 rounded-xl">
           </div>
 
           <div
-            class="relative border border-white/10 bg-white/5 p-2 rounded-2xl shadow-2xl"
+            class="absolute w-60 h-60 bg-[#F88379] rounded-full mix-blend-screen opacity-15 blur-2xl animate-blob animation-delay-2000"
+            style="top:50%; left:70%;"
           >
-            <div class="relative">
-              <video
-                id="video-1"
-                src="https://somethingiswrongwithbryan.b-cdn.net/change-content.mp4"
-                autoplay
-                loop
-                muted
-                playsinline
-                class="video-tab active w-full rounded-xl transition-opacity duration-300"
-              ></video>
+          </div>
 
-              <video
-                id="video-2"
-                src="https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/video/demo2.mp4"
-                autoplay
-                loop
-                muted
-                playsinline
-                class="video-tab opacity-0 absolute top-0 left-0 w-full rounded-xl transition-opacity duration-300"
-              ></video>
+          <div
+            class="absolute w-80 h-80 bg-[#F88379] rounded-full mix-blend-screen opacity-10 blur-3xl animate-blob animation-delay-4000"
+            style="top:70%; left:20%;"
+          >
+          </div>
+        </div>
+
+        <div class="relative text-center py-24 px-6">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full
+          border border-white/20 bg-white/5 text-sm font-medium text-[#F88379] tracking-wide"
+            data-aos="zoom-in-sm"
+          >
+            <span class="w-2 h-2 bg-[#F88379] rounded-full animate-pulse"
+            ></span>
+            New sections out every week
+          </div>
+
+          <h2
+            class="text-4xl sm:text-5xl lg:text-6xl font-bold max-w-4xl text-center mx-auto"
+            data-aos="fade-up-sm"
+            data-aos-delay="100"
+          >
+            Build your site with a growing library of sections.
+          </h2>
+
+          <p
+            class="text-gray-400 max-w-2xl mx-auto text-lg mb-6 mt-6"
+            data-aos="fade-up-sm"
+            data-aos-delay="200"
+          >
+            Practical mobile-friendly design sections, forms, layouts, and tools
+            are added every single week.
+          </p>
+
+          <div
+            class="flex items-center justify-center gap-2 text-gray-400 text-sm"
+            data-aos="fade-up-sm"
+            data-aos-delay="300"
+          >
+            <WeeklyCountUp client:load number={40} duration={1200} />
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section class="relative w-full py-16 sm:py-32">
+        <div class="text-center mb-14 px-6">
+          <h2
+            class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold"
+            data-aos="fade-up-sm"
+          >
+            Powerful tools built in by default.
+          </h2>
+          <p
+            class="text-gray-400 mt-4 max-w-xl mx-auto text-lg"
+            data-aos="fade-up-sm"
+            data-aos-delay="100"
+          >
+            Everything you need to launch and manage your website—no plugins, no
+            headaches.
+          </p>
+        </div>
+
+        <div
+          class="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6"
+        >
+          {
+            videos.map((item, i) => (
+              <div
+                class={`group border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm
+              rounded-2xl p-8 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-2
+              ${i === 1 ? "md:translate-y-8" : ""}`}
+                data-aos="zoom-in-sm"
+                data-aos-delay={i * 150 + 200}
+              >
+                <h3 class="text-xl md:text-2xl font-semibold text-white group-hover:opacity-90">
+                  {item.title}
+                </h3>
+
+                <p class="text-sm md:text-base text-gray-300 leading-relaxed">
+                  {item.desc}
+                </p>
+
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#F88379]/90 to-transparent" />
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- SEE IT IN ACTION -->
+      <section class="relative w-full py-16 sm:py-32">
+        <h2
+          class="text-center text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 px-6"
+          data-aos="fade-up-sm"
+        >
+          See It In Action
+        </h2>
+
+        <p
+          class="text-gray-400 text-center max-w-2xl mx-auto mb-10 px-6"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+        >
+          Watch how fast you can edit, publish, and customize your website.
+        </p>
+
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex items-center justify-center gap-4 mb-10">
+            <button
+              id="tab-1"
+              class="tab-btn active px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all"
+              data-aos="fade-right-sm"
+              data-aos-delay="200"
+            >
+              Editor Demo
+            </button>
+
+            <button
+              id="tab-2"
+              class="tab-btn px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all"
+              data-aos="fade-left-sm"
+              data-aos-delay="250"
+            >
+              Select Sections Demo
+            </button>
+          </div>
+
+          <div class="relative">
+            <div class="absolute inset-0 blur-3xl bg-[#F88379]/20 rounded-xl">
+            </div>
+
+            <div
+              class="relative border border-white/10 bg-white/5 p-2 rounded-2xl shadow-2xl"
+              data-aos="zoom-in-m"
+              data-aos-delay="350"
+            >
+              <div class="relative">
+                <video
+                  id="video-1"
+                  src="https://somethingiswrongwithbryan.b-cdn.net/change-content.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="video-tab active w-full rounded-xl transition-opacity duration-300"
+                ></video>
+
+                <video
+                  id="video-2"
+                  src="https://somethingiswrongwithbryan.b-cdn.net/demochoosing.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="video-tab opacity-0 absolute top-0 left-0 w-full rounded-xl transition-opacity duration-300"
+                ></video>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <script is:inline>
-        const tabs = document.querySelectorAll(".tab-btn");
-        const videos = {
-          "tab-1": document.getElementById("video-1"),
-          "tab-2": document.getElementById("video-2"),
-        };
+        <script is:inline>
+          const tabs = document.querySelectorAll(".tab-btn");
+          const videos = {
+            "tab-1": document.getElementById("video-1"),
+            "tab-2": document.getElementById("video-2"),
+          };
 
-        tabs.forEach((tab) => {
-          tab.addEventListener("click", () => {
-            tabs.forEach((t) => t.classList.remove("active"));
-            tab.classList.add("active");
+          tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+              tabs.forEach((t) => t.classList.remove("active"));
+              tab.classList.add("active");
 
-            Object.values(videos).forEach((v) => (v.style.opacity = "0"));
-            videos[tab.id].style.opacity = "1";
+              Object.values(videos).forEach((v) => (v.style.opacity = "0"));
+              videos[tab.id].style.opacity = "1";
+            });
           });
-        });
-      </script>
+        </script>
 
-      <style is:inline>
-        .tab-btn.active {
-          background: white;
-          color: black;
-          border-color: white;
-        }
-      </style>
-    </section>
-  </section>
+        <style is:inline>
+          .tab-btn.active {
+            background: white;
+            color: black;
+            border-color: white;
+          }
+        </style>
+      </section>
+    </div>
+    <!-- END WRAPPER -->
 
-  <!-- Waitlist Form -->
-  <FooterWaitlist client:load />
-</Layout>
+    <!-- Waitlist Form -->
+    <FooterWaitlist client:load />
+  </section></Layout
+>

@@ -25,7 +25,7 @@ export const Skiper49 = React.memo(function Skiper49({
   isMobile: boolean;
 }) {
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden mt-10">
+    <div className="flex h-full w-full items-center justify-center overflow-hidden mt-4 sm:mt-10">
       <Carousel_003
         videos={videos}
         isMobile={isMobile}
