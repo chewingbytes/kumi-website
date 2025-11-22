@@ -121,8 +121,7 @@ export const videos = [
             data-aos="fade-up-sm"
             data-aos-delay="100"
           >
-            Everything you need to launch and manage your website—no plugins, no
-            headaches.
+            Everything you need to launch and manage your website.
           </p>
         </div>
 
@@ -132,8 +131,8 @@ export const videos = [
           {
             videos.map((item, i) => (
               <div
-                class={`group border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm
-              rounded-2xl p-8 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-2
+                class={`group border border-white/20 bg-white/5 backdrop-blur-sm
+              rounded-2xl p-8 flex flex-col gap-4
               ${i === 1 ? "md:translate-y-8" : ""}`}
                 data-aos="zoom-in-sm"
                 data-aos-delay={i * 150 + 200}
@@ -146,7 +145,7 @@ export const videos = [
                   {item.desc}
                 </p>
 
-                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#F88379]/90 to-transparent" />
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#F88379]/90 to-transparent" data-aos="zoom-in-sm" data-aos-delay={i * 200 + 200} />
               </div>
             ))
           }
