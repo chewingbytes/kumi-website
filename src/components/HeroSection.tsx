@@ -65,9 +65,30 @@ const HeroCarousel = () => {
     setTimeout(() => setMedia(items), 0); // load after paint
   }, [isMobile]);
 
+  useEffect(() => {
+    // Expose Turnstile callbacks globally
+  (window as any).onSuccess = function (token: string) {
+    console.log("Turnstile success:", token);
+    const btn = document.getElementById("submit-btn") as HTMLButtonElement;
+    if (btn) btn.disabled = false;
+  };
+
+  (window as any).onError = function (errorCode: string) {
+    console.error("Turnstile error:", errorCode);
+    const btn = document.getElementById("submit-btn") as HTMLButtonElement;
+    if (btn) btn.disabled = true;
+  };
+
+  (window as any).onExpired = function () {
+    console.warn("Turnstile token expired");
+    const btn = document.getElementById("submit-btn") as HTMLButtonElement;
+    if (btn) btn.disabled = true;
+  };
+}, []);
+
+
   return (
     <section className="relative w-full min-h-svh flex flex-col items-center justify-center text-white py-12">
-
       <div className="relative z-10 text-center max-w-4xl mb-4 sm:mb-8 px-12">
         <h1
           className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize"
@@ -94,7 +115,11 @@ const HeroCarousel = () => {
           data-aos="fade-right-sm"
           data-aos-delay="250"
         >
-          Get a <span className="font-extrabold text-stone-100 capitalize">one month free trial</span> when you signup for the waiting list!
+          Get a{" "}
+          <span className="font-extrabold text-stone-100 capitalize">
+            one month free trial
+          </span>{" "}
+          when you signup for the waiting list!
         </h2>
 
         <form
@@ -144,6 +169,7 @@ const HeroCarousel = () => {
             data-aos="fade-left-sm"
             data-aos-delay="300"
             type="submit"
+            disabled
             className="px-6 py-3 rounded-xl bg-[#F88379] hover:bg-[#e9746b] transition font-semibold"
           >
             Join
