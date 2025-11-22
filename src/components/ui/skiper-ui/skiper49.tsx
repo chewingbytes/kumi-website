@@ -155,7 +155,6 @@ function Carousel_003({
                   <video
                     src={video.src}
                     className="absolute inset-0 h-full w-full object-cover"
-                    preload="none"
                     autoPlay
                     loop
                     muted
