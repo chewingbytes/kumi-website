@@ -145,7 +145,11 @@ export const videos = [
                   {item.desc}
                 </p>
 
-                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#F88379]/90 to-transparent" data-aos="zoom-in-sm" data-aos-delay={i * 200 + 200} />
+                <div
+                  class="h-px w-full bg-gradient-to-r from-transparent via-[#F88379]/90 to-transparent"
+                  data-aos="zoom-in-sm"
+                  data-aos-delay={i * 200 + 200}
+                />
               </div>
             ))
           }
@@ -173,7 +177,7 @@ export const videos = [
           <div class="flex items-center justify-center gap-4 mb-10">
             <button
               id="tab-1"
-              class="tab-btn active px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all"
+              class="tab-btn active px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
               data-aos="fade-right-sm"
               data-aos-delay="200"
             >
@@ -182,7 +186,7 @@ export const videos = [
 
             <button
               id="tab-2"
-              class="tab-btn px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all"
+              class="tab-btn px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
               data-aos="fade-left-sm"
               data-aos-delay="250"
             >
@@ -237,7 +241,13 @@ export const videos = [
               tab.classList.add("active");
 
               Object.values(videos).forEach((v) => (v.style.opacity = "0"));
-              videos[tab.id].style.opacity = "1";
+
+              const vid = videos[tab.id];
+
+              vid.currentTime = 0;
+              vid.play();
+
+              vid.style.opacity = "1";
             });
           });
         </script>
