@@ -66,95 +66,104 @@ const HeroCarousel = () => {
   }, [isMobile]);
 
   return (
-    <section className="relative w-full min-h-svh flex flex-col items-center justify-center text-white py-12">
-      <div className="relative z-10 text-center max-w-4xl mb-4 sm:mb-8 px-12">
-        <h1
-          className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize"
-          data-aos="zoom-in-sm"
-        >
-          Build faster with <br />
-          <span className="text-[#F88379] text-5xl sm:text-6xl md:text-7xl italic font-extrabold">
-            Website Sections
-          </span>
-        </h1>
-        <p
-          className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4"
-          data-aos="fade-up-sm"
-          data-aos-delay="200"
-        >
-          A massive list of plug-and-play, mobile-ready sections you can choose
-          from, reorder, and restyle in seconds for your multi-paged
-          informational business website. New designs arrive every week.
-        </p>
+    <section className="relative w-full h-svh">
+      <div className="w-full border-b border-white/20 bg-white/5 backdrop-blur-sm text-white text-center py-3 px-4 text-xs sm:text-base font-medium">
+        Oops! Looks like you found us early.
+        <span className="font-bold">
+          {" "}
+          Sign up for the waiting list to get a one-month free trial! →
+        </span>
       </div>
-      <div className="relative z-10 w-full max-w-xl px-5">
-        <h2
-          className="text-left text-xs font-medium text-stone-400 mb-2"
-          data-aos="fade-right-sm"
-          data-aos-delay="250"
-        >
-          Get a{" "}
-          <span className="font-extrabold text-stone-100 capitalize">
-            one month free trial
-          </span>{" "}
-          when you signup for the waiting list!
-        </h2>
-
-        <form
-          className="flex flex-col sm:flex-row gap-4"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const form = e.currentTarget;
-            const emailInput = form.querySelector(
-              'input[type="email"]'
-            ) as HTMLInputElement;
-            const email = emailInput.value.trim();
-
-            if (!email) {
-              toast("Please enter a valid email.");
-              return;
-            }
-
-            try {
-              const res = await fetch("/api/waiting-list", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email }),
-              });
-
-              const data = await res.json();
-
-              if (res.ok) {
-                toast("Thanks! You’re now on the waiting list.");
-                emailInput.value = "";
-              } else {
-                toast(data.error || "Something went wrong.");
-              }
-            } catch (err) {
-              console.error(err);
-              toast("Server error. Please try again later.");
-            }
-          }}
-        >
-          <input
-            type="email"
-            placeholder="Enter your email"
-            className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 backdrop-blur-sm placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
-            data-aos="fade-right-sm"
-            data-aos-delay="300"
-          />
-          <button
-            data-aos="fade-left-sm"
-            data-aos-delay="300"
-            type="submit"
-            className="px-6 py-3 rounded-xl bg-[#F88379] hover:bg-[#e9746b] transition font-semibold"
+      <div className="flex flex-col items-center justify-center text-white py-6 sm:py-12 h-full">
+        <div className="relative z-10 text-center max-w-4xl mb-4 sm:mb-8 px-12">
+          <h1
+            className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 capitalize"
+            data-aos="zoom-in-sm"
           >
-            Join
-          </button>
-        </form>
+            Build faster with <br />
+            <span className="text-[#F88379] text-5xl sm:text-6xl md:text-7xl italic font-extrabold">
+              Website Sections
+            </span>
+          </h1>
+          <p
+            className="text-sm sm:text-lg md:text-xl text-gray-300 mb-4"
+            data-aos="fade-up-sm"
+            data-aos-delay="200"
+          >
+            A massive list of plug-and-play, mobile-ready sections you can
+            choose from, reorder, and restyle in seconds for your multi-paged
+            informational business website. New designs arrive every week.
+          </p>
+        </div>
+        <div className="relative z-10 w-full max-w-xl px-5">
+          <h2
+            className="text-left text-xs font-medium text-stone-400 mb-2"
+            data-aos="fade-right-sm"
+            data-aos-delay="250"
+          >
+            Get a{" "}
+            <span className="font-extrabold text-stone-100 capitalize">
+              one month free trial
+            </span>{" "}
+            when you signup for the waiting list!
+          </h2>
+
+          <form
+            className="flex flex-col sm:flex-row gap-4"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const form = e.currentTarget;
+              const emailInput = form.querySelector(
+                'input[type="email"]'
+              ) as HTMLInputElement;
+              const email = emailInput.value.trim();
+
+              if (!email) {
+                toast("Please enter a valid email.");
+                return;
+              }
+
+              try {
+                const res = await fetch("/api/waiting-list", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email }),
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                  toast("Thanks! You’re now on the waiting list.");
+                  emailInput.value = "";
+                } else {
+                  toast(data.error || "Something went wrong.");
+                }
+              } catch (err) {
+                console.error(err);
+                toast("Server error. Please try again later.");
+              }
+            }}
+          >
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 backdrop-blur-sm placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] flex-1 transition-all duration-200"
+              data-aos="fade-right-sm"
+              data-aos-delay="300"
+            />
+            <button
+              data-aos="fade-left-sm"
+              data-aos-delay="300"
+              type="submit"
+              className="px-6 py-3 rounded-xl bg-[#F88379] hover:bg-[#e9746b] transition font-semibold"
+            >
+              Join
+            </button>
+          </form>
+        </div>
+        <Skiper49 videos={media} isMobile={isMobile} />
+        <Toaster />
       </div>
-      <Skiper49 videos={media} isMobile={isMobile} />
-      <Toaster />
     </section>
   );
 };
