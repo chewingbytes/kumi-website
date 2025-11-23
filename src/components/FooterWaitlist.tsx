@@ -65,14 +65,10 @@ export function FooterWaitlist() {
             placeholder="Enter your email"
             className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F88379] transition-all duration-200 flex-1"
             required
-            data-aos="fade-right-sm"
-            data-aos-delay="150"
           />
           <button
             type="submit"
             className="px-6 py-3 bg-[#F88379] hover:bg-[#F88379]/80 rounded-xl font-semibold text-white transition"
-            data-aos="fade-left-sm"
-            data-aos-delay="150"
           >
             Join Waitlist
           </button>
