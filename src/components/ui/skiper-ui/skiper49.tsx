@@ -149,7 +149,6 @@ function Carousel_003({
                     src={video.src}
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover"
-                    loading="lazy"
                   />
                 ) : (
                   <video
