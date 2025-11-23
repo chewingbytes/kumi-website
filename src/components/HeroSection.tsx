@@ -46,13 +46,13 @@ const HeroCarousel = () => {
   const [media, setMedia] = useState([]);
 
   useEffect(() => {
-    const lenis = new Lenis({ syncTouch: true });
+    const lenis = new Lenis();
 
     const raf = (time: number) => {
       lenis.raf(time);
       requestAnimationFrame(raf);
     };
-    requestAnimationFrame(raf); // <-- YOU FORGOT THIS
+    requestAnimationFrame(raf);
 
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
@@ -62,6 +62,7 @@ const HeroCarousel = () => {
 
   useEffect(() => {
     const items = (isMobile ? images : videos).map((src) => ({ src }));
+    //@ts-ignore
     setTimeout(() => setMedia(items), 0); // load after paint
   }, [isMobile]);
 
