@@ -1,0 +1,34 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { HeroCentered } from "@/components/hero1";
+import { ModeToggle } from "@/components/modeChange";
+import { HeroOverlay } from "@/components/hero2";
+import { HeroVideoBg } from "@/components/hero3";
+import { HeroMobileHvac } from "@/components/mobileHero";
+import { SectionBeforeAfter } from "@/components/before-after";
+import { SectionTestimonialsGallery } from "@/components/testimonial-informational";
+import { SectionWarrantyShowcase } from "@/components/section-showcase";
+import { SectionInfo } from "@/components/informational";
+import ContactSplitPlumbing from "@/components/contactform1";
+import ContactEmergencyElectrical from "@/components/contact-emergency-electrical";
+import FaqMinimalRoofing from "@/components/faq-minimal-roofing";
+import GalleryShowcaseRoofing from "@/components/gallery1";
+import GallerySliderElectrical from "@/components/gallery2";
+---
+
+<Layout>
+  <ModeToggle client:load />
+  <HeroCentered client:load />
+  <HeroOverlay client:load /> -->
+  <HeroVideoBg client:load />
+  <HeroMobileHvac client:load />
+  <SectionBeforeAfter client:load />
+  <SectionTestimonialsGallery client:load />
+  <SectionWarrantyShowcase client:load />
+  <SectionInfo client:load />
+  <ContactSplitPlumbing client:load />
+  <ContactEmergencyElectrical client:load />
+  <FaqMinimalRoofing client:load />
+  <GalleryShowcaseRoofing client:load />
+  <GallerySliderElectrical client:load />
+</Layout>

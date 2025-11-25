@@ -68,7 +68,7 @@ export function FooterWaitlist() {
           />
           <button
             type="submit"
-            className="px-6 py-3 bg-[#F88379] hover:bg-[#F88379]/80 rounded-xl font-semibold text-white transition"
+            className="px-6 py-3 bg-[#1BA1E2] hover:bg-[#1BA1E2]/80 rounded-xl font-semibold text-white transition"
           >
             Join Waitlist
           </button>
