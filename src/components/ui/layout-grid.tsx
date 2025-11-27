@@ -10,7 +10,81 @@ type Card = {
   thumbnail: string;
 };
 
-export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
+const SkeletonOne = () => (
+  <div data-aos="fade-up-sm">
+    <p className="font-bold md:text-4xl text-xl text-white">
+      With a single click of a button
+    </p>
+    <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      Alert parents that their child has completed their work and is ready for
+      pickup via Whatsapp, Telegram, or Email.
+    </p>
+  </div>
+);
+
+const SkeletonTwo = () => (
+  <div data-aos="fade-up-sm">
+    <p className="font-bold md:text-4xl text-xl text-white">
+      Receive Automated Reports
+    </p>
+    <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      Class is done for day! Click the "finish the day" button to send an
+      automated excel report about your students' lesson duration, attendance,
+      punctuality, and student progress. Straight to your email.
+    </p>
+  </div>
+);
+
+const SkeletonThree = () => (
+  <div data-aos="fade-up-sm">
+    <p className="font-bold md:text-4xl text-xl text-white">
+      Trusted by Homeowners for 30+ Years
+    </p>
+    <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      Thousands rely on our commitment to quality and safety.
+    </p>
+  </div>
+);
+
+const SkeletonFour = () => (
+  <div data-aos="fade-up-sm">
+    <p className="font-bold md:text-4xl text-xl text-white">
+      Guaranteed for Life
+    </p>
+    <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
+      Backed by our lifetime workmanship warranty.
+    </p>
+  </div>
+);
+
+const cards = [
+  {
+    id: 1,
+    content: <SkeletonOne />,
+    className: "md:col-span-2",
+    thumbnail: "/roof1section-showcase.png",
+  },
+  {
+    id: 2,
+    content: <SkeletonTwo />,
+    className: "col-span-1",
+    thumbnail: "/roof2section-showcase.png",
+  },
+  {
+    id: 3,
+    content: <SkeletonThree />,
+    className: "col-span-1",
+    thumbnail: "/roof3section-showcase.png",
+  },
+  {
+    id: 4,
+    content: <SkeletonFour />,
+    className: "md:col-span-2",
+    thumbnail: "/roof4section-showcase.png",
+  },
+];
+
+export const LayoutGrid = () => {
   const [selected, setSelected] = useState<Card | null>(null);
   const [lastSelected, setLastSelected] = useState<Card | null>(null);
 
@@ -25,7 +99,7 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
   };
 
   return (
-    <div className="w-full h-full p-6 grid grid-cols-1 md:grid-cols-3 mx-auto gap-4 relative bg-[#3A2C25] rounded-3xl">
+    <div className="w-full min-h-[700px] grid grid-cols-2 md:grid-cols-3 mx-auto gap-2 relative rounded-xl">
       {cards.map((card, i) => (
         <div key={i} className={cn(card.className, "")}>
           <motion.div
@@ -34,10 +108,10 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
               card.className,
               "relative overflow-hidden",
               selected?.id === card.id
-                ? "rounded-3xl cursor-pointer absolute inset-0 h-1/2 w-full md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col"
+                ? "rounded-xl cursor-pointer absolute inset-0 h-1/2 w-5/6 md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col"
                 : lastSelected?.id === card.id
-                ? "z-40 bg-white rounded-3xl h-full w-full"
-                : "bg-white rounded-3xl h-full w-full"
+                ? "z-40 bg-white rounded-xl h-full w-full"
+                : "bg-white rounded-xl h-full w-full"
             )}
             layoutId={`card-${card.id}`}
           >
@@ -49,10 +123,10 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
       <motion.div
         onClick={handleOutsideClick}
         className={cn(
-          "absolute h-full w-full left-0 top-0 bg-black opacity-0 z-10 rounded-3xl",
+          "absolute h-full w-full left-0 top-0 bg-black opacity-0 z-10 rounded-xl",
           selected?.id ? "pointer-events-auto" : "pointer-events-none"
         )}
-        animate={{ opacity: selected?.id ? 0.3 : 0 }}
+        animate={{ opacity: selected?.id ? 0.5 : 0 }}
       />
     </div>
   );

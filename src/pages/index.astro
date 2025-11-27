@@ -3,6 +3,7 @@ import HeroCarousel from "@/components/HeroSection";
 import Layout from "@/layouts/Layout.astro";
 import { FooterWaitlist } from "@/components/FooterWaitlist";
 import { WeeklyCountUp } from "@/components/WeeklyCountUp";
+import { LayoutGrid } from "@/components/ui/layout-grid";
 
 export const videos = [
   {
@@ -24,10 +25,7 @@ export const videos = [
 ---
 
 <Layout>
-  <!-- Hero Section -->
-
   <section class="relative w-full text-white overflow-hidden">
-    <!-- Background SVG with its own opacity -->
     <div
       class="absolute inset-0 opacity-10 pointer-events-none"
       style={{
@@ -42,71 +40,6 @@ export const videos = [
     <!-- HERO CONTENT ABOVE BACKGROUND -->
     <div class="relative">
       <HeroCarousel client:load />
-      <!-- Hero Section -->
-
-      <!-- WRAPPER: Everything from Library section → See It In Action -->
-
-      <!-- LIBRARY SECTION -->
-      <section
-        class="relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/20 text-white"
-      >
-        <div class="absolute inset-0 pointer-events-none overflow-hidden">
-          <div
-            class="absolute w-72 h-72 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-20 blur-3xl animate-blob"
-            style="top:10%; left:5%;"
-          >
-          </div>
-
-          <div
-            class="absolute w-60 h-60 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-15 blur-2xl animate-blob animation-delay-2000"
-            style="top:50%; left:70%;"
-          >
-          </div>
-
-          <div
-            class="absolute w-80 h-80 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-10 blur-3xl animate-blob animation-delay-4000"
-            style="top:70%; left:20%;"
-          >
-          </div>
-        </div>
-
-        <div class="relative text-center py-24 px-6">
-          <div
-            class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full
-          border border-white/20 bg-white/5 text-sm font-medium text-[#1BA1E2] tracking-wide"
-            data-aos="zoom-in-sm"
-          >
-            <span class="w-2 h-2 bg-[#1BA1E2] rounded-full animate-pulse"
-            ></span>
-            New sections out every week
-          </div>
-
-          <h2
-            class="text-4xl sm:text-5xl lg:text-6xl font-bold max-w-4xl text-center mx-auto leading-tight"
-            data-aos="fade-up-sm"
-            data-aos-delay="100"
-          >
-            Build your site with a growing library of sections.
-          </h2>
-
-          <p
-            class="text-gray-300 max-w-2xl mx-auto text-lg mb-6 mt-6"
-            data-aos="fade-up-sm"
-            data-aos-delay="200"
-          >
-            From user-friendly, mobile-optimized design sections, to
-            thoughtfully built cards, buttons, and background designs.
-          </p>
-
-          <div
-            class="flex items-center justify-center gap-2 text-gray-300 text-sm"
-            data-aos="fade-up-sm"
-            data-aos-delay="300"
-          >
-            <WeeklyCountUp client:load number={40} duration={1200} />
-          </div>
-        </div>
-      </section>
 
       <!-- FEATURES SECTION -->
       <section class="relative w-full py-16 sm:py-32">
@@ -127,30 +60,31 @@ export const videos = [
         </div>
 
         <div
-          class="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6"
+          class="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6 z-10"
         >
           {
             videos.map((item, i) => (
               <div
-                class={`group border border-white/20 bg-white/5 backdrop-blur-sm
+                class={`relative z-10 group border border-white/20 bg-white/5 backdrop-blur-sm
               rounded-2xl p-8 flex flex-col gap-4
               ${i === 1 ? "md:translate-y-8" : ""}`}
                 data-aos="zoom-in-sm"
                 data-aos-delay={i * 150 + 200}
               >
-                <h3 class="text-xl md:text-2xl font-semibold text-white group-hover:opacity-90">
+                <h3 class="text-xl z-10 md:text-2xl font-semibold text-white group-hover:opacity-90">
                   {item.title}
                 </h3>
 
-                <p class="text-sm md:text-base text-gray-300 leading-relaxed">
+                <p class="text-sm z-10 md:text-base text-gray-300 leading-relaxed">
                   {item.desc}
                 </p>
 
                 <div
-                  class="h-px w-full bg-gradient-to-r from-transparent via-[#F88379]/90 to-transparent"
+                  class="h-px z-10 w-full bg-gradient-to-r from-transparent via-[#1BA1E2] to-transparent"
                   data-aos="zoom-in-sm"
                   data-aos-delay={i * 200 + 200}
                 />
+                <div class="absolute inset-15 blur-3xl bg-[#1BA1E2]/50 rounded-xl" />
               </div>
             ))
           }
@@ -158,7 +92,7 @@ export const videos = [
       </section>
 
       <!-- SEE IT IN ACTION -->
-      <section class="relative w-full py-16 sm:py-32">
+      <section class="relative w-full py-8 sm:py-16">
         <h2
           class="text-center text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 px-6"
           data-aos="fade-up-sm"
@@ -196,7 +130,7 @@ export const videos = [
           </div>
 
           <div class="relative">
-            <div class="absolute inset-0 blur-3xl bg-[#1BA1E2]/30 rounded-xl">
+            <div class="absolute inset-0 blur-3xl bg-[#1BA1E2] rounded-xl">
             </div>
 
             <div
@@ -260,6 +194,66 @@ export const videos = [
             border-color: white;
           }
         </style>
+      </section>
+      <section
+        class="relative overflow-hidden bg-white/5 backdrop-blur-sm text-white"
+      >
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+          <div
+            class="absolute w-72 h-72 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-20 blur-3xl animate-blob"
+            style="top:10%; left:5%;"
+          >
+          </div>
+
+          <div
+            class="absolute w-60 h-60 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-15 blur-2xl animate-blob animation-delay-2000"
+            style="top:50%; left:70%;"
+          >
+          </div>
+
+          <div
+            class="absolute w-80 h-80 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-10 blur-3xl animate-blob animation-delay-4000"
+            style="top:70%; left:20%;"
+          >
+          </div>
+        </div>
+
+        <div class="relative text-center py-16 sm:py-32 px-6">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full
+          border border-white/20 bg-white/5 text-sm font-medium text-[#1BA1E2] tracking-wide"
+            data-aos="zoom-in-sm"
+          >
+            <span class="w-2 h-2 bg-[#1BA1E2] rounded-full animate-pulse"
+            ></span>
+            New sections out every week
+          </div>
+
+          <h2
+            class="text-4xl sm:text-5xl lg:text-6xl font-bold max-w-4xl text-center mx-auto leading-tight"
+            data-aos="fade-up-sm"
+            data-aos-delay="100"
+          >
+            Build your site with a growing library of sections.
+          </h2>
+
+          <p
+            class="text-gray-300 max-w-2xl mx-auto text-lg mb-6 mt-6"
+            data-aos="fade-up-sm"
+            data-aos-delay="200"
+          >
+            From user-friendly, mobile-optimized design sections, to
+            thoughtfully built cards, buttons, and background designs.
+          </p>
+
+          <div
+            class="flex items-center justify-center gap-2 text-gray-300 text-sm"
+            data-aos="fade-up-sm"
+            data-aos-delay="300"
+          >
+            <WeeklyCountUp client:load number={40} duration={1200} />
+          </div>
+        </div>
       </section>
     </div>
     <!-- END WRAPPER -->
