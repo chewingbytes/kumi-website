@@ -7,7 +7,7 @@ type Card = {
   id: number;
   content: JSX.Element | React.ReactNode | string;
   className: string;
-  thumbnail: string;
+  video: string; // changed from thumbnail
 };
 
 const SkeletonOne = () => (
@@ -22,15 +22,15 @@ const SkeletonOne = () => (
   </div>
 );
 
-const SkeletonTwo = () => (
+const SkeletonFour = () => (
   <div data-aos="fade-up-sm">
     <p className="font-bold md:text-4xl text-xl text-white">
       Receive Automated Reports
     </p>
     <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
       Class is done for day! Click the "finish the day" button to send an
-      automated excel report about your students' lesson duration, attendance,
-      punctuality, and student progress. Straight to your email.
+      automated excel report of lesson duration, attendance, punctuality, and
+      student progress.
     </p>
   </div>
 );
@@ -38,49 +38,54 @@ const SkeletonTwo = () => (
 const SkeletonThree = () => (
   <div data-aos="fade-up-sm">
     <p className="font-bold md:text-4xl text-xl text-white">
-      Trusted by Homeowners for 30+ Years
+      Track attendance with QR Codes
     </p>
     <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
-      Thousands rely on our commitment to quality and safety.
+      Slide each QR code into your students’ folders and scan to check-in and
+      check-out instantly.
     </p>
   </div>
 );
 
-const SkeletonFour = () => (
+const SkeletonTwo = () => (
   <div data-aos="fade-up-sm">
     <p className="font-bold md:text-4xl text-xl text-white">
-      Guaranteed for Life
+      Manage your students
     </p>
     <p className="font-normal text-base my-4 max-w-lg text-neutral-200">
-      Backed by our lifetime workmanship warranty.
+      Add, update, or remove students directly in the app.
     </p>
   </div>
 );
 
-const cards = [
+const cards: Card[] = [
   {
     id: 1,
     content: <SkeletonOne />,
     className: "md:col-span-2",
-    thumbnail: "/roof1section-showcase.png",
+    video:
+      "https://rpkkdaycyqchqenfiful.supabase.co/storage/v1/object/sign/videos/video_2025-11-30_13-54-21.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yNDc1ZGM0NS01ZjhhLTQ1MmEtYmY5MC1kNjRkN2JhMGI5OTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ2aWRlb3MvdmlkZW9fMjAyNS0xMS0zMF8xMy01NC0yMS5tcDQiLCJpYXQiOjE3NjQ0ODc0OTksImV4cCI6MTc5NjAyMzQ5OX0.Jn3sd6IryAGTtuAe_jfpkc2ZGW-77H0yoYhf4JL8ghI",
   },
   {
     id: 2,
     content: <SkeletonTwo />,
     className: "col-span-1",
-    thumbnail: "/roof2section-showcase.png",
+    video:
+      "https://rpkkdaycyqchqenfiful.supabase.co/storage/v1/object/sign/videos/student-management.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yNDc1ZGM0NS01ZjhhLTQ1MmEtYmY5MC1kNjRkN2JhMGI5OTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ2aWRlb3Mvc3R1ZGVudC1tYW5hZ2VtZW50Lm1wNCIsImlhdCI6MTc2NDQ4NzQ5MSwiZXhwIjoxNzk2MDIzNDkxfQ.z3J52wwSzS9J0gg51stob49mRGPmJEYoC_DrIx1P2TU",
   },
   {
     id: 3,
     content: <SkeletonThree />,
     className: "col-span-1",
-    thumbnail: "/roof3section-showcase.png",
+    video:
+      "https://rpkkdaycyqchqenfiful.supabase.co/storage/v1/object/sign/videos/video_2025-11-30_13-55-00.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yNDc1ZGM0NS01ZjhhLTQ1MmEtYmY5MC1kNjRkN2JhMGI5OTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ2aWRlb3MvdmlkZW9fMjAyNS0xMS0zMF8xMy01NS0wMC5tcDQiLCJpYXQiOjE3NjQ0ODc1MDYsImV4cCI6MTc5NjAyMzUwNn0.RGwea0k4XiKRQxbFSsKuoMzWElR35eb-u7V_cA79VWA",
   },
   {
     id: 4,
     content: <SkeletonFour />,
     className: "md:col-span-2",
-    thumbnail: "/roof4section-showcase.png",
+    video:
+      "https://rpkkdaycyqchqenfiful.supabase.co/storage/v1/object/sign/videos/report%20(1).mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yNDc1ZGM0NS01ZjhhLTQ1MmEtYmY5MC1kNjRkN2JhMGI5OTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ2aWRlb3MvcmVwb3J0ICgxKS5tcDQiLCJpYXQiOjE3NjQ0ODc0NzksImV4cCI6MTc5NjAyMzQ3OX0.8d9nUsSSs9khUpq495LC5y5J8Gdt9T76OBbhlps6K-4",
   },
 ];
 
@@ -99,7 +104,7 @@ export const LayoutGrid = () => {
   };
 
   return (
-    <div className="w-full min-h-[700px] grid grid-cols-2 md:grid-cols-3 mx-auto gap-2 relative rounded-xl">
+    <div className="w-full min-h-[700px] grid grid-cols-2 md:grid-cols-3 mx-auto gap-4 relative rounded-xl">
       {cards.map((card, i) => (
         <div key={i} className={cn(card.className, "")}>
           <motion.div
@@ -109,17 +114,18 @@ export const LayoutGrid = () => {
               "relative overflow-hidden",
               selected?.id === card.id
                 ? "rounded-xl cursor-pointer absolute inset-0 h-1/2 w-5/6 md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col"
-                : lastSelected?.id === card.id
-                ? "z-40 bg-white rounded-xl h-full w-full"
-                : "bg-white rounded-xl h-full w-full"
+                : selected
+                ? "rounded-xl h-full w-full brightness-50"
+                : "rounded-xl h-full w-full"
             )}
             layoutId={`card-${card.id}`}
           >
             {selected?.id === card.id && <SelectedCard selected={selected} />}
-            <ImageComponent card={card} />
+            <VideoComponent card={card} />
           </motion.div>
         </div>
       ))}
+
       <motion.div
         onClick={handleOutsideClick}
         className={cn(
@@ -132,17 +138,18 @@ export const LayoutGrid = () => {
   );
 };
 
-const ImageComponent = ({ card }: { card: Card }) => {
+const VideoComponent = ({ card }: { card: Card }) => {
   return (
-    <motion.img
+    <motion.video
       layoutId={`image-${card.id}-image`}
-      src={card.thumbnail}
-      height="500"
-      width="500"
+      src={card.video}
+      muted
+      autoPlay
+      loop
+      playsInline
       className={cn(
         "object-cover object-top absolute inset-0 h-full w-full transition duration-200"
       )}
-      alt="thumbnail"
     />
   );
 };
@@ -151,33 +158,29 @@ const SelectedCard = ({ selected }: { selected: Card | null }) => {
   return (
     <div className="bg-transparent h-full w-full flex flex-col justify-end rounded-lg shadow-2xl relative z-60">
       <motion.div
-        initial={{
-          opacity: 0,
-        }}
-        animate={{
-          opacity: 0.6,
-        }}
-        className="absolute inset-0 h-full w-full bg-black opacity-60 z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="
+          absolute inset-0 h-full w-full 
+          bg-gradient-to-t 
+          from-black/90
+          via-black/80 
+          to-transparent 
+          z-10
+        "
       />
+
       <motion.div
         layoutId={`content-${selected?.id}`}
-        initial={{
-          opacity: 0,
-          y: 100,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        exit={{
-          opacity: 0,
-          y: 100,
-        }}
-        transition={{
-          duration: 0.3,
-          ease: "easeInOut",
-        }}
-        className="relative px-8 pb-4 z-70"
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 100 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="
+          relative z-20 px-8 pb-6
+          text-white 
+          drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]
+        "
       >
         {selected?.content}
       </motion.div>

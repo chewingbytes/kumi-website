@@ -10,19 +10,12 @@ export function FooterWaitlist() {
       <Toaster />
       <div className="max-w-xl mx-auto text-center">
         <h3
-          className="text-2xl font-bold mb-4 text-white italic"
+          className="text-2xl font-bold mb-6 text-white italic"
           data-aos="fade-up-sm"
           data-aos-delay=""
         >
-          Join the Waiting List
+          Sign up early to get a one month free trial!
         </h3>
-        <p
-          className="text-gray-300 text-sm mb-6"
-          data-aos="fade-up-sm"
-          data-aos-delay="100"
-        >
-          Be the first to try our builder when it launches.
-        </p>
 
         <form
           className="flex flex-col sm:flex-row gap-3 justify-center"
@@ -70,7 +63,7 @@ export function FooterWaitlist() {
             type="submit"
             className="px-6 py-3 bg-[#1BA1E2] rounded-xl font-semibold text-white transition"
           >
-            Join Waitlist
+            Join
           </button>
         </form>
       </div>

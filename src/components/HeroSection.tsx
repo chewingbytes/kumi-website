@@ -5,7 +5,6 @@ import React, { useEffect } from "react";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import { CometCard } from "@/components/ui/comet-card";
-import BentoShowcase from "./BentoShowcase";
 import { LayoutGrid } from "./ui/layout-grid";
 import BalancedText from "./BalancedText";
 
@@ -23,11 +22,11 @@ const Hero = () => {
     <>
       <section className="relative w-full min-h-1/2 flex flex-col">
         {/* Banner */}
-        <div className="w-full border-b border-white/20 bg-white/5 backdrop-blur-sm text-white text-center py-3 px-4 text-xs sm:text-base font-medium">
+        <div className="w-full border-b border-white/20 bg-white/5 backdrop-blur-xs text-white text-center py-3 px-4 text-xs sm:text-base font-medium">
           Oops! Looks like you found us early.
           <span className="font-bold">
             {" "}
-            Sign up for the waiting list to get a one-month free trial! →
+            Sign up early now to get a one-month free trial! →
           </span>
         </div>
 
@@ -56,21 +55,21 @@ const Hero = () => {
               Kumi automatically notifies parents when students complete their
               classes. Choose your preferred communication channel: Email,
               WhatsApp, or Telegram. Receive automated reports on lesson
-              duration, attendance, punctuality, and student progress.
+              duration, attendance, punctuality, and student progress. Tailored
+              specifically towards Kumon Centers.
             </p>
           </div>
 
-          <div className="relative z-10 w-full max-w-md px-5 md:mb-6">
+          <div className="relative z-10 w-full max-w-md px-5 md:mb-6" id="top">
             <h2
               className="text-left text-xs font-medium text-stone-400 mb-2"
               data-aos="fade-right-sm"
               data-aos-delay="250"
             >
-              Get a{" "}
+              Sign up early to get a{" "}
               <span className="font-extrabold text-stone-100 capitalize">
-                one month free trial
-              </span>{" "}
-              when you signup for the waiting list!
+                one month free trial!
+              </span>
             </h2>
 
             <form
@@ -111,7 +110,7 @@ const Hero = () => {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 backdrop-blur-sm placeholder-gray-300 focus:outline-none focus:ring-none flex-1 transition-all duration-200"
+                className="px-4 py-3 rounded-xl bg-white/5 text-white border border-white/20 backdrop-blur-xs placeholder-gray-300 focus:outline-none focus:ring-none flex-1 transition-all duration-200"
                 data-aos="fade-right-sm"
                 data-aos-delay="300"
               />
@@ -128,10 +127,15 @@ const Hero = () => {
         </div>
       </section>
 
-      <div className="relative z-10 w-full md:max-w-6xl px-4 lg:px-0 mx-auto" data-aos="zoom-in-sm" data-aos-delay="350">
+      <div
+        className="relative z-10 w-full md:max-w-6xl px-4 lg:px-0 mx-auto"
+        data-aos="zoom-in-sm"
+        data-aos-delay="350"
+      >
         <div className="absolute inset-0 blur-3xl bg-[#1BA1E2] rounded-xl"></div>
         <CometCard>
           <LayoutGrid />
+          <p className="mt-4 text-xs sm:text-sm md:text-lg text-white leading-relaxed mx-auto text-center">Tap each video to find out more</p>
         </CometCard>
       </div>
 

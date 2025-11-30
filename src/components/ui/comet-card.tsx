@@ -100,7 +100,7 @@ export const CometCard = ({
         }}
         className="relative rounded-2xl"
       >
-        <div className="relative border border-white/10 bg-white/5 p-2 rounded-2xl shadow-2xl backdrop-blur-sm">
+        <div className="relative border border-white/20 p-4 rounded-2xl shadow-2xl backdrop-blur-xs">
           {children}
           <motion.div
             className="pointer-events-none absolute inset-0 z-50 h-full w-full rounded-[16px] mix-blend-overlay"

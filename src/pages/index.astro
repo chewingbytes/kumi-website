@@ -4,22 +4,32 @@ import Layout from "@/layouts/Layout.astro";
 import { FooterWaitlist } from "@/components/FooterWaitlist";
 import { WeeklyCountUp } from "@/components/WeeklyCountUp";
 import { LayoutGrid } from "@/components/ui/layout-grid";
+import BalancedText from "@/components/BalancedText";
 
 export const videos = [
   {
     id: 1,
-    title: "Modify your business website effortlessly.",
-    desc: "Customize your site’s look in seconds with built-in color and layout preset themes, or fine-tune each section manually with the built-in editor to create a style you love.",
+    method: "Telegram",
+    glowClass: "bg-blue-500/50",
+    color: "#3b82f6",
+    title: "Telegram Messaging",
+    desc: "Telegram is an up-and-rising communication platform. Requires a short onboarding meeting to set up.",
   },
   {
     id: 2,
-    title: "Built-in email support and SEO Analytics tools.",
-    desc: "Built-in email support and SEO analytics right out of the box. Easily manage emails, track performance, and optimize your site.",
+    method: "WhatsApp",
+    glowClass: "bg-green-500/50", // Tailwind class for blurred background
+    color: "#00c950", // Actual color for gradient
+    title: "WhatsApp Messaging",
+    desc: "Great for parents who prefer fast and familiar chat updates. Requires a short onboarding meeting to set up.",
   },
   {
     id: 3,
-    title: "Export your website in one click, or host instantly with us.",
-    desc: "Your site, your control. Host your site with us directly or download your production-ready website files for self-hosting.",
+    method: "Email",
+    glowClass: "bg-amber-400/50",
+    color: "#facc15",
+    title: "Email Updates",
+    desc: "The fastest and simplest method. Set up instantly with no meeting required.",
   },
 ];
 ---
@@ -45,17 +55,18 @@ export const videos = [
       <section class="relative w-full py-16 sm:py-32">
         <div class="text-center mb-14 px-6">
           <h2
-            class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold"
+            class="mt-6 text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-medium max-w-4xl mx-auto"
             data-aos="fade-up-sm"
           >
-            Powerful tools built in by default.
+            Three messaging options
           </h2>
           <p
-            class="text-gray-300 mt-4 max-w-xl mx-auto text-lg"
+            class="text-white text-xs sm:text-sm md:text-lg mt-4 max-w-xl mx-auto"
             data-aos="fade-up-sm"
             data-aos-delay="100"
           >
-            Everything you need to launch and manage your website.
+            Choose from three messaging options that best fit how your students'
+            parents prefer to stay connected.
           </p>
         </div>
 
@@ -65,9 +76,8 @@ export const videos = [
           {
             videos.map((item, i) => (
               <div
-                class={`relative z-10 group border border-white/20 bg-white/5 backdrop-blur-sm
-              rounded-2xl p-8 flex flex-col gap-4
-              ${i === 1 ? "md:translate-y-8" : ""}`}
+                class={`relative z-10 group border border-white/20 bg-white/5 backdrop-blur-xs
+        rounded-2xl p-8 flex flex-col gap-4 ${i === 1 ? "md:translate-y-8" : ""}`}
                 data-aos="zoom-in-sm"
                 data-aos-delay={i * 150 + 200}
               >
@@ -79,186 +89,205 @@ export const videos = [
                   {item.desc}
                 </p>
 
+                {/* Gradient line using real color */}
                 <div
-                  class="h-px z-10 w-full bg-gradient-to-r from-transparent via-[#1BA1E2] to-transparent"
+                  class="h-px w-full z-10"
+                  style={{
+                    background: `linear-gradient(to right, transparent, ${item.color}, transparent)`,
+                  }}
                   data-aos="zoom-in-sm"
                   data-aos-delay={i * 200 + 200}
                 />
-                <div class="absolute inset-15 blur-3xl bg-[#1BA1E2]/50 rounded-xl" />
+
+                {/* Blurred glow background using Tailwind class */}
+                <div
+                  class={`absolute inset-15 blur-3xl ${item.glowClass} rounded-xl`}
+                />
               </div>
             ))
           }
         </div>
-      </section>
 
-      <!-- SEE IT IN ACTION -->
-      <section class="relative w-full py-8 sm:py-16">
-        <h2
-          class="text-center text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 px-6"
+        <div
+          class="mt-25 text-center"
           data-aos="fade-up-sm"
+          data-aos-delay="200"
         >
-          See It In Action
-        </h2>
-
-        <p
-          class="text-gray-300 text-center max-w-2xl mx-auto mb-10 px-6"
-          data-aos="fade-up-sm"
-          data-aos-delay="100"
-        >
-          Watch how fast you can build and customize your website.
-        </p>
-
-        <div class="max-w-7xl mx-auto px-6">
-          <div class="flex items-center justify-center gap-4 mb-10">
-            <button
-              id="tab-1"
-              class="tab-btn active px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
-              data-aos="fade-right-sm"
-              data-aos-delay="200"
-            >
-              Editor Demo
-            </button>
-
-            <button
-              id="tab-2"
-              class="tab-btn px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
-              data-aos="fade-left-sm"
-              data-aos-delay="250"
-            >
-              Select Sections Demo
-            </button>
-          </div>
-
-          <div class="relative">
-            <div class="absolute inset-0 blur-3xl bg-[#1BA1E2] rounded-xl">
-            </div>
-
-            <div
-              class="relative border border-white/10 bg-white/5 p-2 rounded-2xl shadow-2xl"
-              data-aos="zoom-in-m"
-              data-aos-delay="350"
-            >
-              <div class="relative">
-                <video
-                  id="video-1"
-                  src="https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/change-content.mp4"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  class="video-tab active w-full h-full rounded-xl transition-opacity duration-300 object-cover"
-                ></video>
-
-                <video
-                  id="video-2"
-                  src="https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/demochoosing.mp4"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  class="video-tab opacity-0 absolute top-0 left-0 w-full h-full rounded-xl transition-opacity duration-300 object-cover"
-                ></video>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <script is:inline>
-          const tabs = document.querySelectorAll(".tab-btn");
-          const videos = {
-            "tab-1": document.getElementById("video-1"),
-            "tab-2": document.getElementById("video-2"),
-          };
-
-          tabs.forEach((tab) => {
-            tab.addEventListener("click", () => {
-              tabs.forEach((t) => t.classList.remove("active"));
-              tab.classList.add("active");
-
-              Object.values(videos).forEach((v) => (v.style.opacity = "0"));
-
-              const vid = videos[tab.id];
-
-              vid.currentTime = 0;
-              vid.play();
-
-              vid.style.opacity = "1";
-            });
-          });
-        </script>
-
-        <style is:inline>
-          .tab-btn.active {
-            background: white;
-            color: black;
-            border-color: white;
-          }
-        </style>
-      </section>
-      <section
-        class="relative overflow-hidden bg-white/5 backdrop-blur-sm text-white"
-      >
-        <div class="absolute inset-0 pointer-events-none overflow-hidden">
-          <div
-            class="absolute w-72 h-72 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-20 blur-3xl animate-blob"
-            style="top:10%; left:5%;"
+          <a
+            href="#top"
+            class="inline-block px-6 py-3 rounded-xl bg-[#1BA1E2] transition font-semibold"
           >
-          </div>
-
-          <div
-            class="absolute w-60 h-60 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-15 blur-2xl animate-blob animation-delay-2000"
-            style="top:50%; left:70%;"
-          >
-          </div>
-
-          <div
-            class="absolute w-80 h-80 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-10 blur-3xl animate-blob animation-delay-4000"
-            style="top:70%; left:20%;"
-          >
-          </div>
-        </div>
-
-        <div class="relative text-center py-16 sm:py-32 px-6">
-          <div
-            class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full
-          border border-white/20 bg-white/5 text-sm font-medium text-[#1BA1E2] tracking-wide"
-            data-aos="zoom-in-sm"
-          >
-            <span class="w-2 h-2 bg-[#1BA1E2] rounded-full animate-pulse"
-            ></span>
-            New sections out every week
-          </div>
-
-          <h2
-            class="text-4xl sm:text-5xl lg:text-6xl font-bold max-w-4xl text-center mx-auto leading-tight"
-            data-aos="fade-up-sm"
-            data-aos-delay="100"
-          >
-            Build your site with a growing library of sections.
-          </h2>
-
-          <p
-            class="text-gray-300 max-w-2xl mx-auto text-lg mb-6 mt-6"
-            data-aos="fade-up-sm"
-            data-aos-delay="200"
-          >
-            From user-friendly, mobile-optimized design sections, to
-            thoughtfully built cards, buttons, and background designs.
-          </p>
-
-          <div
-            class="flex items-center justify-center gap-2 text-gray-300 text-sm"
-            data-aos="fade-up-sm"
-            data-aos-delay="300"
-          >
-            <WeeklyCountUp client:load number={40} duration={1200} />
-          </div>
+            Enquire now!
+          </a>
         </div>
       </section>
     </div>
-    <!-- END WRAPPER -->
 
-    <!-- Waitlist Form -->
-    <FooterWaitlist client:load />
-  </section></Layout
->
+    <!-- <section class="relative w-full py-8 sm:py-16 text-white">
+      <h2
+        class="text-center text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 px-6"
+        data-aos="fade-up-sm"
+      >
+        See It In Action
+      </h2>
+
+      <p
+        class="text-gray-300 text-center max-w-2xl mx-auto mb-10 px-6"
+        data-aos="fade-up-sm"
+        data-aos-delay="100"
+      >
+        Watch how fast you can build and customize your website.
+      </p>
+
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-center gap-4 mb-10">
+          <button
+            id="tab-1"
+            class="tab-btn active px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
+            data-aos="fade-right-sm"
+            data-aos-delay="200"
+          >
+            Editor Demo
+          </button>
+
+          <button
+            id="tab-2"
+            class="tab-btn px-5 py-2.5 text-sm md:text-base font-medium rounded-full border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
+            data-aos="fade-left-sm"
+            data-aos-delay="250"
+          >
+            Select Sections Demo
+          </button>
+        </div>
+
+        <div class="relative">
+          <div class="absolute inset-0 blur-3xl bg-[#1BA1E2] rounded-xl"></div>
+
+          <div
+            class="relative border border-white/10 bg-white/5 p-2 rounded-2xl shadow-2xl"
+            data-aos="zoom-in-m"
+            data-aos-delay="350"
+          >
+            <div class="relative">
+              <video
+                id="video-1"
+                src="https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/change-content.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                class="video-tab active w-full h-full rounded-xl transition-opacity duration-300 object-cover"
+              ></video>
+
+              <video
+                id="video-2"
+                src="https://nlsggkzpooovjifqcbig.supabase.co/storage/v1/object/public/image_storage/dontdelete/demochoosing.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                class="video-tab opacity-0 absolute top-0 left-0 w-full h-full rounded-xl transition-opacity duration-300 object-cover"
+              ></video>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script is:inline>
+        const tabs = document.querySelectorAll(".tab-btn");
+        const videos = {
+          "tab-1": document.getElementById("video-1"),
+          "tab-2": document.getElementById("video-2"),
+        };
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            Object.values(videos).forEach((v) => (v.style.opacity = "0"));
+
+            const vid = videos[tab.id];
+
+            vid.currentTime = 0;
+            vid.play();
+
+            vid.style.opacity = "1";
+          });
+        });
+      </script>
+
+      <style is:inline>
+        .tab-btn.active {
+          background: white;
+          color: black;
+          border-color: white;
+        }
+      </style>
+    </section> -->
+    <section
+      class="relative overflow-hidden bg-white/5 backdrop-blur-xs text-white"
+    >
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          class="absolute w-72 h-72 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-20 blur-3xl animate-blob"
+          style="top:10%; left:5%;"
+        >
+        </div>
+
+        <div
+          class="absolute w-60 h-60 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-15 blur-2xl animate-blob animation-delay-2000"
+          style="top:50%; left:70%;"
+        >
+        </div>
+
+        <div
+          class="absolute w-80 h-80 bg-[#1BA1E2] rounded-full mix-blend-screen opacity-10 blur-3xl animate-blob animation-delay-4000"
+          style="top:70%; left:20%;"
+        >
+        </div>
+      </div>
+
+      <div class="relative text-center py-16 sm:py-32 px-6">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full
+          border border-white/20 text-sm font-medium text-white tracking-wide backdrop-blur-xs"
+          data-aos="zoom-in-sm"
+        >
+          <span class="w-2 h-2 bg-[#1BA1E2] rounded-full animate-pulse"></span>
+          One month free trial!
+        </div>
+
+        <h2
+          class="text-[#33B5E5] text-3xl sm:text-4xl md:text-5xl xl:text-6xl italic font-medium mb-4 md:mb-6 leading-tight lg:leading-17"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+        >
+          <BalancedText>
+            Your reliable guardian in the background</BalancedText
+          >
+        </h2>
+
+        <p
+          class="text-xs sm:text-sm md:text-lg text-white max-w-2xl leading-relaxed mx-auto mb-6 mt-6"
+          data-aos="fade-up-sm"
+          data-aos-delay="200"
+        >
+          Focus on student progress, not admin and dismissal updates.
+        </p>
+        <a
+          href="#top"
+          class="mt-2 inline-block px-6 py-3 rounded-xl bg-[#1BA1E2] transition font-semibold"
+          data-aos="fade-up-sm"
+          data-aos-delay="300"
+        >
+          Sign up now!
+        </a>
+      </div>
+    </section>
+  </section>
+  <!-- END WRAPPER -->
+
+  <!-- Waitlist Form -->
+  <FooterWaitlist client:load />
+</Layout>
